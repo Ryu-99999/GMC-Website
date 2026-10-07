@@ -1,27 +1,24 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<link rel="icon" type="image/x-icon" href="https://www.gminingcapital.com/favicon.ico"/>
-<link rel="apple-touch-icon" href="https://www.gminingcapital.com/apple-touch-icon.png"/>
-<title>G Mining Capital</title>
-
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://www.gminingcapital.com/favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="https://www.gminingcapital.com/apple-touch-icon.png" rel="apple-touch-icon"/>
+<title data-i18n="meta-01">G Mining Capital</title>
 <!-- SEO -->
-<meta name="description" content="G Mining Capital (GMC) is a Montreal-based copper mining investment company, a joint venture between Life of Mine Investments, Sumitomo Corporation, and GMC management."/>
-<meta name="keywords" content="G Mining Capital, GMC, copper mining investment, Montreal mining company, Sumitomo Corporation, Life of Mine Investments"/>
-<link rel="canonical" href="https://www.gminingcapital.com/"/>
-
+<meta content="G Mining Capital (GMC) is a Montreal-based copper mining investment company, a joint venture between Life of Mine Investments, Sumitomo Corporation, and GMC management." data-i18n-content="meta-02" name="description"/>
+<meta content="G Mining Capital, GMC, copper mining investment, Montreal mining company, Sumitomo Corporation, Life of Mine Investments" name="keywords"/>
+<link href="https://www.gminingcapital.com/" rel="canonical"/>
 <!-- Open Graph (for LinkedIn/social previews) -->
-<meta property="og:title" content="G Mining Capital"/>
-<meta property="og:description" content="A Montreal-based copper mining investment company."/>
-<meta property="og:type" content="website"/>
-<meta property="og:url" content="https://www.gminingcapital.com/"/>
-<meta property="og:image" content="https://www.gminingcapital.com/logo-square.png"/>
-
+<meta content="G Mining Capital" property="og:title"/>
+<meta content="A Montreal-based copper mining investment company." data-i18n-content="meta-03" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://www.gminingcapital.com/" property="og:url"/>
+<meta content="https://www.gminingcapital.com/logo-square.png" property="og:image"/>
 <!-- Google Search Console verification -->
-<meta name="google-site-verification" content="r15ETa3AjBNX4vDm9Ta9HnBZdxxfaiaRvBxmL10HuDo" />
-
+<meta content="r15ETa3AjBNX4vDm9Ta9HnBZdxxfaiaRvBxmL10HuDo" name="google-site-verification"/>
 <!-- Structured data so Google understands this is a company -->
 <script type="application/ld+json">
 {
@@ -34,9 +31,8 @@
   "description": "A Montreal-based copper mining investment company, a joint venture between Life of Mine Investments, Sumitomo Corporation, and GMC management."
 }
 </script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 /* ══════════════════════════════════════
    BRAND PALETTE (from GMC template)
@@ -202,6 +198,13 @@ a  { color: inherit; text-decoration: none; }
   justify-content: space-between;
   padding: 0 3rem;
 }
+/* The logo lockups must never be squeezed by long nav labels */
+.nav-inner > .logo,
+.nav-inner > a,
+.nav-inner > .lang-switch,
+.nav-inner > .hamburger { flex-shrink: 0; }
+.nav-inner > .logo img,
+.nav-inner > a img { max-width: none; }
 
 /* Logo */
 .logo { display: flex; align-items: center; cursor: pointer; }
@@ -209,9 +212,10 @@ a  { color: inherit; text-decoration: none; }
 footer .logo img { height: 44px; filter: brightness(10); }
 
 /* Nav links */
-.nav-links { display: flex; gap: 0.2rem; list-style: none; }
+.nav-links { display: flex; align-items: center; gap: 0.2rem; list-style: none; }
 .nav-links a {
   display: block;
+  text-align: center;
   padding: 0.45rem 1rem;
   font-size: 0.88rem;
   font-weight: 500;
@@ -2113,671 +2117,641 @@ footer {
 }
 
 </style>
-</head>
-<body>
+<style>
+/* ── i18n language switcher ───────────────────────────── */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  margin-left: 0.6rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid rgba(237,229,208,0.18);
+}
+.lang-switch .lang-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(237,229,208,0.5);
+  padding: 0.3rem 0.5rem;
+  border-radius: 2px;
+  transition: color 0.2s, background 0.2s;
+}
+.lang-switch .lang-btn:hover { color: var(--beige); background: rgba(255,255,255,0.06); }
+.lang-switch .lang-btn.active { color: var(--amber); }
+.lang-switch-drawer {
+  border-left: none;
+  padding-left: 0;
+  margin: 1rem auto 0;
+  justify-content: center;
+  width: max-content;
+  gap: 0.5rem;
+}
+.lang-switch-drawer .lang-btn {
+  color: rgba(237,229,208,0.7);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  padding: 0.5rem 0.7rem;
+}
+.lang-switch-drawer .lang-btn:hover { color: var(--amber); background: none; }
+.lang-switch-drawer .lang-btn.active { color: var(--amber); }
 
+/* FR and ES nav labels run ~35% longer than the English — tighten slightly for both */
+html[lang="fr"] .nav-links a,
+html[lang="es"] .nav-links a{font-size:0.80rem;letter-spacing:0.08em;padding:0.45rem 0.8rem;}
+@media (max-width:768px){.lang-switch:not(.lang-switch-drawer){display:none;}}
+</style></head>
+<body>
 <!-- ══════════ NAV ══════════ -->
 <header id="nav">
-  <div class="nav-inner">
-    <div class="logo" onclick="go('overview')">
-      <img src="img_f7b1e9de.png" alt="G Mining Capital" style="height:48px;width:auto;display:block;">
-    </div>
-    <nav style="margin-left:auto;">
-      <ul class="nav-links">
-        <li><a class="active" data-p="overview" onclick="go('overview')">Home</a></li>
-        <li><a data-p="about"   onclick="go('about')">About</a></li>
-        <li><a data-p="team"    onclick="go('team')">Team</a></li>
-        <li><a data-p="media"   onclick="go('media')">Media</a></li>
-        <li><a data-p="contact" onclick="go('contact')">Contact</a></li>
-      </ul>
-    </nav>
-    <a href="https://gmining.com/" target="_blank" rel="noopener" style="display:flex;align-items:center;margin-left:1.2rem;opacity:0.85;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
-      <img src="GMS_logo.png" alt="G Mining Services" style="height:44px;width:auto;display:block;">
-    </a>
-    <a href="https://www.sumitomocorp.com/en/global" target="_blank" rel="noopener" style="display:flex;align-items:center;margin-left:1rem;opacity:0.85;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
-      <img src="Sumitomo_Corporation_logo.png" alt="Sumitomo Corporation" style="height:32px;width:auto;display:block;filter:brightness(0) invert(1);">
-    </a>
-    <button class="hamburger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
+<div class="nav-inner">
+<div class="logo" onclick="go('overview')">
+<img alt="G Mining Capital" src="img_f7b1e9de.png" style="height:48px;width:auto;display:block;"/>
+</div>
+<nav style="margin-left:auto;">
+<ul class="nav-links">
+<li><a class="active" data-i18n="nav-01" data-p="overview" onclick="go('overview')">Home</a></li>
+<li><a data-i18n="nav-02" data-p="about" onclick="go('about')">About</a></li>
+<li><a data-i18n="nav-03" data-p="team" onclick="go('team')">Team</a></li>
+<li><a data-i18n="nav-04" data-p="media" onclick="go('media')">Media</a></li>
+<li><a data-i18n="nav-05" data-p="contact" onclick="go('contact')">Contact</a></li>
+</ul>
+</nav>
+<a href="https://gmining.com/" onmouseout="this.style.opacity='0.85'" onmouseover="this.style.opacity='1'" rel="noopener" style="display:flex;align-items:center;margin-left:1.2rem;opacity:0.85;transition:opacity 0.2s;" target="_blank">
+<img alt="G Mining Services" src="GMS_logo.png" style="height:44px;width:auto;display:block;"/>
+</a>
+<a href="https://www.sumitomocorp.com/en/global" onmouseout="this.style.opacity='0.85'" onmouseover="this.style.opacity='1'" rel="noopener" style="display:flex;align-items:center;margin-left:1rem;opacity:0.85;transition:opacity 0.2s;" target="_blank">
+<img alt="Sumitomo Corporation" src="Sumitomo_Corporation_logo.png" style="height:32px;width:auto;display:block;filter:brightness(0) invert(1);"/>
+</a>
+<div aria-label="Language" class="lang-switch" role="group"><button class="lang-btn" data-lang="en" onclick="setLang('en')" type="button">EN</button><button class="lang-btn" data-lang="fr" onclick="setLang('fr')" type="button">FR</button><button class="lang-btn" data-lang="es" onclick="setLang('es')" type="button">ES</button></div><button class="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</button>
+</div>
 </header>
-
 <div id="mobile-drawer">
-  <a onclick="go('overview')">Home</a>
-  <a onclick="go('about')">About</a>
-  <a onclick="go('team')">Team</a>
-  <a onclick="go('media')">Media</a>
-  <a onclick="go('contact')">Contact</a>
-</div>
-
+<a data-i18n="nav-01" onclick="go('overview')">Home</a>
+<a data-i18n="nav-02" onclick="go('about')">About</a>
+<a data-i18n="nav-03" onclick="go('team')">Team</a>
+<a data-i18n="nav-04" onclick="go('media')">Media</a>
+<a data-i18n="nav-05" onclick="go('contact')">Contact</a>
+<div aria-label="Language" class="lang-switch lang-switch-drawer" role="group"><button class="lang-btn" data-lang="en" onclick="setLang('en')" type="button">EN</button><button class="lang-btn" data-lang="fr" onclick="setLang('fr')" type="button">FR</button><button class="lang-btn" data-lang="es" onclick="setLang('es')" type="button">ES</button></div></div>
 <!-- ══════════ OVERVIEW ══════════ -->
-<section id="overview" class="page active">
-
-  <!-- HERO + CARDS on mine photo -->
-  <div class="mine-bg-wrap mine-bg-home">
-  <div class="hero">
-    <div>
-      <span class="eyebrow">Specialist Mining Investment</span>
-      <h1 class="hero-title">Unlocking value<br>in <em>quality</em><br>mining assets</h1>
-      <p class="hero-sub">G Mining Capital identifies, evaluates, and pursues mining investment opportunities — combining partner capital, operational expertise, and institutional governance to advance projects responsibly from development through production.</p>
-    </div>
-    <div class="stats-panel">
-      <div class="stats-bar"></div>
-      <div class="stat-item">
-        <span class="stat-num">2023</span>
-        <span class="stat-label">Established</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">JV</span>
-        <span class="stat-label">Sumitomo Corporation</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">Montréal</span>
-        <span class="stat-label">Québec, Canada</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3-COLUMN CARDS -->
-  <div class="home-cards">
-    <div class="home-card" onclick="go('about')">
-      <h2 class="home-card-title">About GMC</h2>
-      <p class="home-card-text">G Mining Capital is a specialist mining investment firm — a joint venture between the Gignac family's G Mining Group and Sumitomo Corporation, combining world-class mine-building expertise with global institutional capital.</p>
-      <span class="home-card-link">Read More →</span>
-    </div>
-    <div class="home-card" onclick="go('team')">
-      <h2 class="home-card-title">Our Team</h2>
-      <p class="home-card-text">GMC has built an experienced team of mining finance, technical and operational professionals — with deep hands-on expertise across the full project lifecycle, from development through production.</p>
-      <span class="home-card-link">Read More →</span>
-    </div>
-    <div class="home-card" onclick="go('media')">
-      <h2 class="home-card-title">Media</h2>
-      <p class="home-card-text">Stay up to date with the latest news, announcements and updates from G Mining Capital and the broader G Mining Group.</p>
-      <span class="home-card-link">Read More →</span>
-    </div>
-  </div><!-- /home-cards -->
-  </div><!-- /mine-bg-wrap -->
-
-  <!-- CONTACT BANNER -->
-  <div class="home-contact-banner">
-    <div class="home-contact-inner">
-      <h2>Learn more about<br>G Mining Capital</h2>
-      <button class="btn home-contact-btn" onclick="go('contact')">Contact Us</button>
-    </div>
-  </div>
-
-
+<section class="page active" id="overview">
+<!-- HERO + CARDS on mine photo -->
+<div class="mine-bg-wrap mine-bg-home">
+<div class="hero">
+<div>
+<span class="eyebrow" data-i18n="home-01">Specialist Mining Investment</span>
+<h1 class="hero-title" data-i18n="home-02" data-i18n-html="">Unlocking value<br/>in <em>quality</em><br/>mining assets</h1>
+<p class="hero-sub" data-i18n="home-03">G Mining Capital identifies, evaluates, and pursues mining investment opportunities — combining partner capital, operational expertise, and institutional governance to advance projects responsibly from development through production.</p>
+</div>
+<div class="stats-panel">
+<div class="stats-bar"></div>
+<div class="stat-item">
+<span class="stat-num">2023</span>
+<span class="stat-label" data-i18n="home-05">Established</span>
+</div>
+<div class="stat-item">
+<span class="stat-num" data-i18n="home-06">JV</span>
+<span class="stat-label">Sumitomo Corporation</span>
+</div>
+<div class="stat-item">
+<span class="stat-num" data-i18n="home-08">Montréal</span>
+<span class="stat-label" data-i18n="home-09">Québec, Canada</span>
+</div>
+</div>
+</div>
+<!-- 3-COLUMN CARDS -->
+<div class="home-cards">
+<div class="home-card" onclick="go('about')">
+<h2 class="home-card-title" data-i18n="home-10">About GMC</h2>
+<p class="home-card-text" data-i18n="home-11">G Mining Capital is a specialist mining investment firm — a joint venture between the Gignac family's G Mining Group and Sumitomo Corporation, combining world-class mine-building expertise with global institutional capital.</p>
+<span class="home-card-link" data-i18n="home-12">Read More →</span>
+</div>
+<div class="home-card" onclick="go('team')">
+<h2 class="home-card-title" data-i18n="home-13">Our Team</h2>
+<p class="home-card-text" data-i18n="home-14">GMC has built an experienced team of mining finance, technical and operational professionals — with deep hands-on expertise across the full project lifecycle, from development through production.</p>
+<span class="home-card-link" data-i18n="home-12">Read More →</span>
+</div>
+<div class="home-card" onclick="go('media')">
+<h2 class="home-card-title" data-i18n="nav-04">Media</h2>
+<p class="home-card-text" data-i18n="home-16">Stay up to date with the latest news, announcements and updates from G Mining Capital and the broader G Mining Group.</p>
+<span class="home-card-link" data-i18n="home-12">Read More →</span>
+</div>
+</div><!-- /home-cards -->
+</div><!-- /mine-bg-wrap -->
+<!-- CONTACT BANNER -->
+<div class="home-contact-banner">
+<div class="home-contact-inner">
+<h2 data-i18n="home-17" data-i18n-html="">Learn more about<br/>G Mining Capital</h2>
+<button class="btn home-contact-btn" data-i18n="home-18" onclick="go('contact')">Contact Us</button>
+</div>
+</div>
 </section>
-
 <!-- ══════════ ABOUT ══════════ -->
-<section id="about" class="page">
-
-  <!-- ① HERO ─────────────────────────── -->
-  <div class="mine-bg-wrap ab-hero-wrap">
-    <div class="ab-hero-inner" style="max-width:1320px;margin:0 auto;">
-      <span class="eyebrow">Who We Are</span>
-      <h1 class="ab-hero-h">Built at the intersection of <em>expertise</em> and <em>capital</em></h1>
-      <p class="ab-hero-p">G Mining Capital is a joint venture specialist investment firm — a unique combination of world-class mine-building expertise and global institutional capital, united by a shared commitment to responsible, long-term value creation in mining.</p>
-    </div>
-  </div>
-
-  <!-- ① b  WHAT WE DO ──────────────────── -->
-  <div class="mission-section">
-    <div class="mission-inner">
-      <div class="mission-left">
-        <span class="eyebrow">What We Do</span>
-        <h2 class="mission-text">Identify.<br><span class="mission-accent">Evaluate.</span><br>Invest.</h2>
-      </div>
-      <div class="mission-right">
-        <p class="mission-lead">GMC identifies, evaluates, and pursues mining investment opportunities — structuring transactions with either minority or control positions across the full project lifecycle.</p>
-        <div class="mission-pillars">
-          <div class="mp">
-            <div class="mp-num">01</div>
-            <div class="mp-text"><strong>Capital Deployment</strong><br>Minority &amp; control investments in quality mining assets from development through production.</div>
-          </div>
-          <div class="mp">
-            <div class="mp-num">02</div>
-            <div class="mp-text"><strong>Operational Expertise</strong><br>Active partnership with management — combining GMC partners' hands-on mining experience.</div>
-          </div>
-          <div class="mp">
-            <div class="mp-num">03</div>
-            <div class="mp-text"><strong>Institutional Governance</strong><br>Rigorous investment discipline and transparent reporting aligned with global best practices.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ① c  INVESTMENT APPROACH ─────────── -->
-  <div class="pillars-wrap-outer">
-  <div class="pillars-wrap">
-    <h2>Investment Approach</h2>
-    <div class="rule"></div>
-    <div class="pillars-grid">
-      <div class="pillar">
-        <div class="pillar-icon">◈</div>
-        <h3>Minority Investments</h3>
-        <p>Flexible minority stake investments structured to support mining companies through development and into production, without displacing existing ownership.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon">◈</div>
-        <h3>Control Investments</h3>
-        <p>Control-position transactions where GMC's operational expertise and institutional governance can drive value creation from development through production.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon">◈</div>
-        <h3>Transaction Structuring</h3>
-        <p>Bespoke transaction structures tailored to each asset's stage, jurisdiction, and capital requirements — from early-stage development to producing mines.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon">◈</div>
-        <h3>Operational Expertise</h3>
-        <p>Active partnership with management teams, bringing GMC partners' hands-on mining experience to advance projects responsibly and efficiently.</p>
-      </div>
-    </div>
-  </div>
-
-  </div><!-- /pillars-wrap -->
-  </div><!-- /pillars-wrap-outer -->
-
-  <!-- ① d  COMMODITY FOCUS ─────────────── -->
-  <div class="commodities">
-    <div class="commodities-inner">
-      <div>
-        <span class="eyebrow">Focus Areas</span>
-        <h2>Copper-focused.<br>Globally sourced.</h2>
-        <p>GMC's primary commodity focus is copper — a critical material for electrification and the global energy transition. We selectively pursue gold and other base metals where opportunities align with our investment thesis and return requirements.</p>
-      </div>
-      <div class="tags">
-        <span class="tag tag-primary">◆ Copper</span>
-        <span class="tag">Gold</span>
-        <span class="tag">Base Metals</span>
-        <span class="tag">Critical Minerals</span>
-        <span class="tag tag-geo">Americas</span>
-        <span class="tag tag-geo">Southern Africa</span>
-        <span class="tag tag-geo">Asia-Pacific</span>
-        <span class="tag tag-geo">Europe</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ② JV VISUAL ─────────────────────── -->
-  <div class="ab-jv">
-    <div class="ab-jv-inner">
-
-      <div class="ab-jv-top">
-        <span class="eyebrow" style="color:var(--amber);">Joint Venture Structure</span>
-        <h2 style="color:var(--charcoal);font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.5rem;">Joint Venture with Sumitomo Corporation · Est. 2025</h2>
-      </div>
-
-      <div class="ab-jv-grid">
-        <div class="ab-jv-card">
-          <div class="ab-jv-pct">45%</div>
-          <div class="ab-jv-co">G Mining Group</div>
-          <div class="ab-jv-sub">Gignac Family · LOMI</div>
-          <p class="ab-jv-desc">Family-owned mining development group. Technical and operational backbone of GMC through G Mining Services.</p>
-        </div>
-
-        <div class="ab-jv-divider">
-          <div class="ab-jv-gmc">
-            <img src="GMC_-_LinkedIn_Logo.jpg" alt="G Mining Capital" style="width:160px;height:90px;display:block;margin:0 auto;border-radius:8px;object-fit:cover;">
-            <div class="ab-jv-gmc-tag" style="display:block;margin-top:0.5rem;color:var(--muted);font-size:0.82rem;letter-spacing:0.06em;">Specialist Investment Firm</div>
-          </div>
-          <div class="ab-jv-mgmt">
-            <span>+ 10% Management</span>
-          </div>
-        </div>
-
-        <div class="ab-jv-card">
-          <div class="ab-jv-pct">45%</div>
-          <div class="ab-jv-co">Sumitomo Corporation</div>
-          <div class="ab-jv-sub">住友商事 · Tokyo</div>
-          <p class="ab-jv-desc">One of Japan's leading integrated trading and investment enterprises with a global presence spanning 130+ countries.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ③ G MINING GROUP ─────────────────── -->
-  <div class="ab-section ab-section--light">
-    <div class="ab-section-inner">
-      <div class="ab-section-head">
-        <span class="eyebrow">The Group Behind GMC</span>
-        <h2>G Mining Group</h2>
-        <p class="ab-section-sub">Gignac Family · Founded 2006</p>
-        <div class="ab-rule"></div>
-      </div>
-      <div class="ab-section-body">
-        <p>The G Mining Group is a family-owned mining development group operated by the Gignac family since inception — united by a shared expertise in building and operating mines safely, on budget and on schedule.</p>
-        <ul class="ab-list">
-          <li>
-            <strong>G Mining Services ("GMS")</strong> — The technical and human capital core of the group. Founded in 2006 by Louis Gignac, a 2016 Canadian Mining Hall of Fame inductee. A multidisciplinary consultancy covering the full mining project lifecycle from greenfield to operations. <a href="https://gmining.com/" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:underline;text-underline-offset:2px;">gmining.com ↗</a>
-          </li>
-          <li><strong>G Mining Ventures</strong> — Listed gold producer and project development vehicle. <a href="https://gmin.gold/" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:underline;text-underline-offset:2px;">gmin.gold ↗</a></li>
-          <li><strong>Other entities</strong> — Including Vardev Development Group, spanning gold and aggregate projects.</li>
-        </ul>
-        <p>GMC's CEO Claude Dufresne held executive positions at GMS prior to co-founding G Mining Capital, ensuring a deep, operational relationship between GMC and the broader group.</p>
-      </div>
-    </div>
-  </div>
-
-  
-
+<section class="page" id="about">
+<!-- ① HERO ─────────────────────────── -->
+<div class="mine-bg-wrap ab-hero-wrap">
+<div class="ab-hero-inner" style="max-width:1320px;margin:0 auto;">
+<span class="eyebrow" data-i18n="abt-01">Who We Are</span>
+<h1 class="ab-hero-h" data-i18n="abt-02" data-i18n-html="">Built at the intersection of <em>expertise</em> and <em>capital</em></h1>
+<p class="ab-hero-p" data-i18n="abt-03">G Mining Capital is a joint venture specialist investment firm — a unique combination of world-class mine-building expertise and global institutional capital, united by a shared commitment to responsible, long-term value creation in mining.</p>
+</div>
+</div>
+<!-- ① b  WHAT WE DO ──────────────────── -->
+<div class="mission-section">
+<div class="mission-inner">
+<div class="mission-left">
+<span class="eyebrow" data-i18n="abt-04">What We Do</span>
+<h2 class="mission-text" data-i18n="abt-05" data-i18n-html="">Identify.<br/><span class="mission-accent">Evaluate.</span><br/>Invest.</h2>
+</div>
+<div class="mission-right">
+<p class="mission-lead" data-i18n="abt-06">GMC identifies, evaluates, and pursues mining investment opportunities — structuring transactions with either minority or control positions across the full project lifecycle.</p>
+<div class="mission-pillars">
+<div class="mp">
+<div class="mp-num">01</div>
+<div class="mp-text"><strong data-i18n="abt-07">Capital Deployment</strong><br/><span data-i18n="abt-08">Minority &amp; control investments in quality mining assets from development through production.</span></div>
+</div>
+<div class="mp">
+<div class="mp-num">02</div>
+<div class="mp-text"><strong data-i18n="abt-09">Operational Expertise</strong><br/><span data-i18n="abt-10">Active partnership with management — combining GMC partners' hands-on mining experience.</span></div>
+</div>
+<div class="mp">
+<div class="mp-num">03</div>
+<div class="mp-text"><strong data-i18n="abt-11">Institutional Governance</strong><br/><span data-i18n="abt-12">Rigorous investment discipline and transparent reporting aligned with global best practices.</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ① c  INVESTMENT APPROACH ─────────── -->
+<div class="pillars-wrap-outer">
+<div class="pillars-wrap">
+<h2 data-i18n="abt-13">Investment Approach</h2>
+<div class="rule"></div>
+<div class="pillars-grid">
+<div class="pillar">
+<div class="pillar-icon">◈</div>
+<h3 data-i18n="abt-14">Minority Investments</h3>
+<p data-i18n="abt-15">Flexible minority stake investments structured to support mining companies through development and into production, without displacing existing ownership.</p>
+</div>
+<div class="pillar">
+<div class="pillar-icon">◈</div>
+<h3 data-i18n="abt-16">Control Investments</h3>
+<p data-i18n="abt-17">Control-position transactions where GMC's operational expertise and institutional governance can drive value creation from development through production.</p>
+</div>
+<div class="pillar">
+<div class="pillar-icon">◈</div>
+<h3 data-i18n="abt-18">Transaction Structuring</h3>
+<p data-i18n="abt-19">Bespoke transaction structures tailored to each asset's stage, jurisdiction, and capital requirements — from early-stage development to producing mines.</p>
+</div>
+<div class="pillar">
+<div class="pillar-icon">◈</div>
+<h3 data-i18n="abt-09">Operational Expertise</h3>
+<p data-i18n="abt-21">Active partnership with management teams, bringing GMC partners' hands-on mining experience to advance projects responsibly and efficiently.</p>
+</div>
+</div>
+</div>
+</div><!-- /pillars-wrap -->
+<!-- /pillars-wrap-outer -->
+<!-- ① d  COMMODITY FOCUS ─────────────── -->
+<div class="commodities">
+<div class="commodities-inner">
+<div>
+<span class="eyebrow" data-i18n="abt-22">Focus Areas</span>
+<h2 data-i18n="abt-23" data-i18n-html="">Copper-focused.<br/>Globally sourced.</h2>
+<p data-i18n="abt-24">GMC's primary commodity focus is copper — a critical material for electrification and the global energy transition. We selectively pursue gold and other base metals where opportunities align with our investment thesis and return requirements.</p>
+</div>
+<div class="tags">
+<span class="tag tag-primary" data-i18n="abt-25">◆ Copper</span>
+<span class="tag" data-i18n="abt-26">Gold</span>
+<span class="tag" data-i18n="abt-27">Base Metals</span>
+<span class="tag" data-i18n="abt-28">Critical Minerals</span>
+<span class="tag tag-geo" data-i18n="abt-29">Americas</span>
+<span class="tag tag-geo" data-i18n="abt-30">Southern Africa</span>
+<span class="tag tag-geo" data-i18n="abt-31">Asia-Pacific</span>
+<span class="tag tag-geo" data-i18n="abt-32">Europe</span>
+</div>
+</div>
+</div>
+<!-- ② JV VISUAL ─────────────────────── -->
+<div class="ab-jv">
+<div class="ab-jv-inner">
+<div class="ab-jv-top">
+<span class="eyebrow" data-i18n="abt-33" style="color:var(--amber);">Joint Venture Structure</span>
+<h2 data-i18n="abt-34" style="color:var(--charcoal);font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.5rem;">Joint Venture with Sumitomo Corporation · Est. 2025</h2>
+</div>
+<div class="ab-jv-grid">
+<div class="ab-jv-card">
+<div class="ab-jv-pct" data-i18n="abt-35">45%</div>
+<div class="ab-jv-co">G Mining Group</div>
+<div class="ab-jv-sub" data-i18n="abt-37">Gignac Family · LOMI</div>
+<p class="ab-jv-desc" data-i18n="abt-38">Family-owned mining development group. Technical and operational backbone of GMC through G Mining Services.</p>
+</div>
+<div class="ab-jv-divider">
+<div class="ab-jv-gmc">
+<img alt="G Mining Capital" src="GMC_-_LinkedIn_Logo.jpg" style="width:160px;height:90px;display:block;margin:0 auto;border-radius:8px;object-fit:cover;"/>
+<div class="ab-jv-gmc-tag" data-i18n="abt-39" style="display:block;margin-top:0.5rem;color:var(--muted);font-size:0.82rem;letter-spacing:0.06em;">Specialist Investment Firm</div>
+</div>
+<div class="ab-jv-mgmt">
+<span data-i18n="abt-40">+ 10% Management</span>
+</div>
+</div>
+<div class="ab-jv-card">
+<div class="ab-jv-pct" data-i18n="abt-35">45%</div>
+<div class="ab-jv-co">Sumitomo Corporation</div>
+<div class="ab-jv-sub" data-i18n="abt-43">住友商事 · Tokyo</div>
+<p class="ab-jv-desc" data-i18n="abt-44">One of Japan's leading integrated trading and investment enterprises with a global presence spanning 130+ countries.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- ③ G MINING GROUP ─────────────────── -->
+<div class="ab-section ab-section--light">
+<div class="ab-section-inner">
+<div class="ab-section-head">
+<span class="eyebrow" data-i18n="abt-45">The Group Behind GMC</span>
+<h2>G Mining Group</h2>
+<p class="ab-section-sub" data-i18n="abt-47">Gignac Family · Founded 2006</p>
+<div class="ab-rule"></div>
+</div>
+<div class="ab-section-body">
+<p data-i18n="abt-48">The G Mining Group is a family-owned mining development group operated by the Gignac family since inception — united by a shared expertise in building and operating mines safely, on budget and on schedule.</p>
+<ul class="ab-list">
+<li data-i18n="abt-49" data-i18n-html="">
+<strong>G Mining Services ("GMS")</strong> — The technical and human capital core of the group. Founded in 2006 by Louis Gignac, a 2016 Canadian Mining Hall of Fame inductee. A multidisciplinary consultancy covering the full mining project lifecycle from greenfield to operations. <a href="https://gmining.com/" rel="noopener" style="color:var(--amber);text-decoration:underline;text-underline-offset:2px;" target="_blank">gmining.com ↗</a>
+</li>
+<li data-i18n="abt-50" data-i18n-html=""><strong>G Mining Ventures</strong> — Listed gold producer and project development vehicle. <a href="https://gmin.gold/" rel="noopener" style="color:var(--amber);text-decoration:underline;text-underline-offset:2px;" target="_blank">gmin.gold ↗</a></li>
+<li data-i18n="abt-51" data-i18n-html=""><strong>Other entities</strong> — Including Vardev Development Group, spanning gold and aggregate projects.</li>
+</ul>
+<p data-i18n="abt-52">GMC's CEO Claude Dufresne held executive positions at GMS prior to co-founding G Mining Capital, ensuring a deep, operational relationship between GMC and the broader group.</p>
+</div>
+</div>
+</div>
 <!-- ⑤ SUMITOMO ───────────────────────── -->
-  <div class="ab-section ab-section--charcoal">
-    <div class="ab-section-inner">
-
-      <!-- Left column -->
-      <div class="ab-section-head">
-        <span class="eyebrow">Strategic Partner</span>
-        <h2>Sumitomo<br>Corporation</h2>
-        <p class="ab-section-sub">住友商事 · Est. 1919</p>
-        <div class="ab-rule" style="background:var(--amber);"></div>
-        <div class="ab-sc-logo-wrap" style="border-color:rgba(255,255,255,0.1);">
-          <a href="https://www.sumitomocorp.com/en/global" target="_blank" rel="noopener">
-            <img src="Sumitomo_Corporation_logo.png" alt="Sumitomo Corporation" style="max-width:220px;width:100%;display:block;padding:0.75rem 0;">
-          </a>
-        </div>
-        <div class="ab-sc-stats">
-          <div class="ab-sc-stat">
-            <div class="ab-sc-stat-num" style="color:var(--green);">130+</div>
-            <div class="ab-sc-stat-lbl">Countries</div>
-          </div>
-          <div class="ab-sc-stat">
-            <div class="ab-sc-stat-num" style="color:var(--green);">400+</div>
-            <div class="ab-sc-stat-lbl">Years History</div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Right column -->
-      <div class="ab-section-body">
-
-        <!-- Business Spirit quote -->
-        <div class="ab-sc-spirit" style="margin-bottom:2.5rem;">
-          <div class="ab-sc-spirit-label">The Sumitomo Business Spirit</div>
-          <blockquote class="ab-sc-quote" style="color:var(--charcoal);"><span style="font-family:Georgia,serif;font-weight:700;">"Enriching lives and the world"</span> — We never pursue easy gains. Integrity and strong unity are cherished principles from which we work to create value for society.</blockquote>
-          <p class="ab-sc-quote-sub" style="color:var(--muted);">United across regions, cultures, and generations — Sumitomo cultivates opportunity, bridges possibilities, and creates a better tomorrow through passion, determination, and enduring values.</p>
-        </div>
-
-        <p>Sumitomo Corporation is one of Japan's leading <em>sōgō shōsha</em> — integrated trading and investment enterprises with a heritage rooted in the Sumitomo Business Spirit. With offices and operations spanning more than 130 countries, Sumitomo combines physical asset ownership with marketing, supply chain and financial capabilities across a broad range of industries.</p>
-        <p>In mining, Sumitomo takes a long-term approach — acquiring minority stakes with a view to building enduring partnerships with majority operators. The partnership with GMC reflects Sumitomo's commitment to expanding its mining investment footprint through a dedicated, operationally-focused vehicle.</p>
-
-        <div class="ab-sc-pillars">
-          <div class="ab-sc-pillar">
-            <div class="ab-sc-pillar-title">Global Network</div>
-            <div class="ab-sc-pillar-text">130+ countries, with trading hubs in Tokyo, Singapore, London and New York — one of the world's most extensive integrated business networks.</div>
-          </div>
-          <div class="ab-sc-pillar">
-            <div class="ab-sc-pillar-title">Integrated Mining</div>
-            <div class="ab-sc-pillar-text">Combining physical mining asset ownership with commodity marketing, supply chain and operational capability across base and precious metals.</div>
-          </div>
-          <div class="ab-sc-pillar">
-            <div class="ab-sc-pillar-title">Long-term Partnership</div>
-            <div class="ab-sc-pillar-text">Mandated to take minority stakes and build enduring partnerships — renowned globally as long-term partners of choice for mine operators and developers.</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
- <!-- ④ GMS CAPABILITIES ───────────────── -->
+<div class="ab-section ab-section--charcoal">
+<div class="ab-section-inner">
+<!-- Left column -->
+<div class="ab-section-head">
+<span class="eyebrow" data-i18n="abt-55">Strategic Partner</span>
+<h2>Sumitomo<br/>Corporation</h2>
+<p class="ab-section-sub" data-i18n="abt-57">住友商事 · Est. 1919</p>
+<div class="ab-rule" style="background:var(--amber);"></div>
+<div class="ab-sc-logo-wrap" style="border-color:rgba(255,255,255,0.1);">
+<a href="https://www.sumitomocorp.com/en/global" rel="noopener" target="_blank">
+<img alt="Sumitomo Corporation" src="Sumitomo_Corporation_logo.png" style="max-width:220px;width:100%;display:block;padding:0.75rem 0;"/>
+</a>
+</div>
+<div class="ab-sc-stats">
+<div class="ab-sc-stat">
+<div class="ab-sc-stat-num" style="color:var(--green);">130+</div>
+<div class="ab-sc-stat-lbl" data-i18n="abt-59">Countries</div>
+</div>
+<div class="ab-sc-stat">
+<div class="ab-sc-stat-num" style="color:var(--green);">400+</div>
+<div class="ab-sc-stat-lbl" data-i18n="abt-61">Years History</div>
+</div>
+</div>
+</div>
+<!-- Right column -->
+<div class="ab-section-body">
+<!-- Business Spirit quote -->
+<div class="ab-sc-spirit" style="margin-bottom:2.5rem;">
+<div class="ab-sc-spirit-label" data-i18n="abt-62">The Sumitomo Business Spirit</div>
+<blockquote class="ab-sc-quote" data-i18n="abt-63" data-i18n-html="" style="color:var(--charcoal);"><span style="font-family:Georgia,serif;font-weight:700;">"Enriching lives and the world"</span> — We never pursue easy gains. Integrity and strong unity are cherished principles from which we work to create value for society.</blockquote>
+<p class="ab-sc-quote-sub" data-i18n="abt-64" style="color:var(--muted);">United across regions, cultures, and generations — Sumitomo cultivates opportunity, bridges possibilities, and creates a better tomorrow through passion, determination, and enduring values.</p>
+</div>
+<p data-i18n="abt-65" data-i18n-html="">Sumitomo Corporation is one of Japan's leading <em>sōgō shōsha</em> — integrated trading and investment enterprises with a heritage rooted in the Sumitomo Business Spirit. With offices and operations spanning more than 130 countries, Sumitomo combines physical asset ownership with marketing, supply chain and financial capabilities across a broad range of industries.</p>
+<p data-i18n="abt-66">In mining, Sumitomo takes a long-term approach — acquiring minority stakes with a view to building enduring partnerships with majority operators. The partnership with GMC reflects Sumitomo's commitment to expanding its mining investment footprint through a dedicated, operationally-focused vehicle.</p>
+<div class="ab-sc-pillars">
+<div class="ab-sc-pillar">
+<div class="ab-sc-pillar-title" data-i18n="abt-67">Global Network</div>
+<div class="ab-sc-pillar-text" data-i18n="abt-68">130+ countries, with trading hubs in Tokyo, Singapore, London and New York — one of the world's most extensive integrated business networks.</div>
+</div>
+<div class="ab-sc-pillar">
+<div class="ab-sc-pillar-title" data-i18n="abt-69">Integrated Mining</div>
+<div class="ab-sc-pillar-text" data-i18n="abt-70">Combining physical mining asset ownership with commodity marketing, supply chain and operational capability across base and precious metals.</div>
+</div>
+<div class="ab-sc-pillar">
+<div class="ab-sc-pillar-title" data-i18n="abt-71">Long-term Partnership</div>
+<div class="ab-sc-pillar-text" data-i18n="abt-72">Mandated to take minority stakes and build enduring partnerships — renowned globally as long-term partners of choice for mine operators and developers.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ④ GMS CAPABILITIES ───────────────── -->
 <div class="ab-section ab-section--light" id="gms">
-  <div class="ab-section-inner">
-
-    <div class="ab-section-head">
-      <span class="eyebrow">Technical Partner</span>
-      <h2>G Mining Services</h2>
-      <p class="ab-section-sub">Plan Better, Build Together · Self-Perform Mine Builder</p>
-      <div class="ab-rule"></div>
-      <a href="https://gmining.com/" target="_blank" rel="noopener" style="display:inline-block;margin-top:1rem;">
-        <img src="GMS_logo.png" alt="G Mining Services" style="width:100%;max-width:200px;height:auto;display:block;">
-      </a>
-    </div>
-
-    <div class="ab-section-body">
-
-      <!-- GMS Mission -->
-      <div class="ab-sc-spirit" style="margin-bottom:2.5rem;">
-        <div class="ab-sc-spirit-label">The GMS Mission</div>
-        <blockquote class="ab-sc-quote" style="color:var(--charcoal);">"Build and maintain long-term relationships<br>while creating value for our stakeholders."</blockquote>
-        <p class="ab-sc-quote-sub" style="color:var(--muted);">Guided by the values of Respect, Excellence, Family, Integrity and Teamwork — GMS integrates with the client's team to self-perform project development, building fit-for-purpose mines safely, on budget and on schedule.</p>
-      </div>
-
-      <div style="margin-bottom:1.25rem;">
-        <span class="eyebrow">Core Capabilities</span>
-        <h3 style="font-size:1.4rem;font-weight:700;color:var(--charcoal);margin:0.25rem 0 0;">G Mining Services Capabilities</h3>
-      </div>
-
-      <div class="gms-cards">
-        <div class="gms-card">
-          <div class="gms-card-num">01</div>
-          <div class="gms-card-title">Geology & Resources</div>
-          <div class="gms-card-text">Geological interpretation, resource modelling, reserves estimation, grade control and reconciliation.</div>
-        </div>
-        <div class="gms-card">
-          <div class="gms-card-num">02</div>
-          <div class="gms-card-title">Mine Engineering</div>
-          <div class="gms-card-text">Open pit & underground design, equipment selection, production optimisation and life-of-mine planning.</div>
-        </div>
-        <div class="gms-card">
-          <div class="gms-card-num">03</div>
-          <div class="gms-card-title">Metallurgy & Processing</div>
-          <div class="gms-card-text">Mineral processing design studies, metallurgical testwork supervision, equipment selection and process optimisation.</div>
-        </div>
-        <div class="gms-card">
-          <div class="gms-card-num">04</div>
-          <div class="gms-card-title">Detailed Engineering</div>
-          <div class="gms-card-text">Civil, mechanical, electrical and automation engineering integrated with execution requirements.</div>
-        </div>
-        <div class="gms-card">
-          <div class="gms-card-num">05</div>
-          <div class="gms-card-title">Construction Management</div>
-          <div class="gms-card-text">Planning & execution, project controls, QA/QC, safety, commissioning and ramp-up support.</div>
-        </div>
-        <div class="gms-card">
-          <div class="gms-card-num">06</div>
-          <div class="gms-card-title">Supply Chain & Logistics</div>
-          <div class="gms-card-text">Global sourcing & procurement, expediting, quality management and inventory control to site.</div>
-        </div>
-        <div class="gms-card">
-          <div class="gms-card-num">07</div>
-          <div class="gms-card-title">Economic Studies</div>
-          <div class="gms-card-text">PEA / PFS / FS, CAPEX & OPEX estimation, expansion studies and economic modelling.</div>
-        </div>
-        <div class="gms-card">
-          <div class="gms-card-num">08</div>
-          <div class="gms-card-title">Audits & Due Diligence</div>
-          <div class="gms-card-text">Acquisition and financing due diligence, peer reviews and operations reviews.</div>
-        </div>
-      </div>
-
-      
+<div class="ab-section-inner">
+<div class="ab-section-head">
+<span class="eyebrow" data-i18n="abt-73">Technical Partner</span>
+<h2 data-i18n="abt-74">G Mining Services</h2>
+<p class="ab-section-sub" data-i18n="abt-75">Plan Better, Build Together · Self-Perform Mine Builder</p>
+<div class="ab-rule"></div>
+<a href="https://gmining.com/" rel="noopener" style="display:inline-block;margin-top:1rem;" target="_blank">
+<img alt="G Mining Services" src="GMS_logo.png" style="width:100%;max-width:200px;height:auto;display:block;"/>
+</a>
+</div>
+<div class="ab-section-body">
+<!-- GMS Mission -->
+<div class="ab-sc-spirit" style="margin-bottom:2.5rem;">
+<div class="ab-sc-spirit-label" data-i18n="abt-76">The GMS Mission</div>
+<blockquote class="ab-sc-quote" data-i18n="abt-77" data-i18n-html="" style="color:var(--charcoal);">"Build and maintain long-term relationships<br/>while creating value for our stakeholders."</blockquote>
+<p class="ab-sc-quote-sub" data-i18n="abt-78" style="color:var(--muted);">Guided by the values of Respect, Excellence, Family, Integrity and Teamwork — GMS integrates with the client's team to self-perform project development, building fit-for-purpose mines safely, on budget and on schedule.</p>
+</div>
+<div style="margin-bottom:1.25rem;">
+<span class="eyebrow" data-i18n="abt-79">Core Capabilities</span>
+<h3 data-i18n="abt-80" style="font-size:1.4rem;font-weight:700;color:var(--charcoal);margin:0.25rem 0 0;">G Mining Services Capabilities</h3>
+</div>
+<div class="gms-cards">
+<div class="gms-card">
+<div class="gms-card-num">01</div>
+<div class="gms-card-title" data-i18n="abt-81">Geology &amp; Resources</div>
+<div class="gms-card-text" data-i18n="abt-82">Geological interpretation, resource modelling, reserves estimation, grade control and reconciliation.</div>
+</div>
+<div class="gms-card">
+<div class="gms-card-num">02</div>
+<div class="gms-card-title" data-i18n="abt-83">Mine Engineering</div>
+<div class="gms-card-text" data-i18n="abt-84">Open pit &amp; underground design, equipment selection, production optimisation and life-of-mine planning.</div>
+</div>
+<div class="gms-card">
+<div class="gms-card-num">03</div>
+<div class="gms-card-title" data-i18n="abt-85">Metallurgy &amp; Processing</div>
+<div class="gms-card-text" data-i18n="abt-86">Mineral processing design studies, metallurgical testwork supervision, equipment selection and process optimisation.</div>
+</div>
+<div class="gms-card">
+<div class="gms-card-num">04</div>
+<div class="gms-card-title" data-i18n="abt-87">Detailed Engineering</div>
+<div class="gms-card-text" data-i18n="abt-88">Civil, mechanical, electrical and automation engineering integrated with execution requirements.</div>
+</div>
+<div class="gms-card">
+<div class="gms-card-num">05</div>
+<div class="gms-card-title" data-i18n="abt-89">Construction Management</div>
+<div class="gms-card-text" data-i18n="abt-90">Planning &amp; execution, project controls, QA/QC, safety, commissioning and ramp-up support.</div>
+</div>
+<div class="gms-card">
+<div class="gms-card-num">06</div>
+<div class="gms-card-title" data-i18n="abt-91">Supply Chain &amp; Logistics</div>
+<div class="gms-card-text" data-i18n="abt-92">Global sourcing &amp; procurement, expediting, quality management and inventory control to site.</div>
+</div>
+<div class="gms-card">
+<div class="gms-card-num">07</div>
+<div class="gms-card-title" data-i18n="abt-93">Economic Studies</div>
+<div class="gms-card-text" data-i18n="abt-94">PEA / PFS / FS, CAPEX &amp; OPEX estimation, expansion studies and economic modelling.</div>
+</div>
+<div class="gms-card">
+<div class="gms-card-num">08</div>
+<div class="gms-card-title" data-i18n="abt-95">Audits &amp; Due Diligence</div>
+<div class="gms-card-text" data-i18n="abt-96">Acquisition and financing due diligence, peer reviews and operations reviews.</div>
+</div>
+</div>
 <div class="gms-compare-wrap">
-  <div style="margin-bottom:1.25rem;">
-    <span class="eyebrow">The Self-Perform Difference</span>
-    <h3 style="font-size:1.4rem;font-weight:700;color:var(--charcoal);margin:0.25rem 0 0;">Why GMS Stands Apart</h3>
-  </div>
-
-  <!-- Header row -->
-  <div class="sp-header-row">
-    <div></div>
-    <div style="font-size:0.85rem;font-weight:700;letter-spacing:0.08em;color:var(--green);text-transform:uppercase;">GMS Self-Perform</div>
-    <div style="font-size:0.85rem;font-weight:700;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase;">Typical EPCM</div>
-  </div>
-
-  <div class="sp-cards">
-
-    <div class="sp-card">
-      <div class="sp-aspect">Engineering</div>
-      <div class="sp-self">Coordinated and delivered in-house, integrated with execution.</div>
-      <div class="sp-epcm">Often split between EPCM and third parties.</div>
-    </div>
-
-    <div class="sp-card">
-      <div class="sp-aspect">Procurement</div>
-      <div class="sp-self">Direct global sourcing;<br>logistics managed end-to-end.</div>
-      <div class="sp-epcm">Multiple contractor layers may add mark-ups.</div>
-    </div>
-
-    <div class="sp-card">
-      <div class="sp-aspect">Construction</div>
-      <div class="sp-self">Direct hiring of workforce;<br>lean supervision structure.</div>
-      <div class="sp-epcm">Contractors execute separate scopes with separate overheads.</div>
-    </div>
-
-    <div class="sp-card">
-      <div class="sp-aspect">Owner Alignment</div>
-      <div class="sp-self">Owner stays central;<br>faster decisions, full accountability.</div>
-      <div class="sp-epcm">Owner manages EPCM plus multiple contractors.</div>
-    </div>
-
-    <!-- On-time / On-budget highlight row -->
-    <div class="sp-card" style="background:var(--green);border-left:4px solid var(--amber);">
-      <div class="sp-aspect" style="color:#fff;">Track Record</div>
-      <div style="color:#fff;font-weight:700;font-size:1rem;">100% on schedule · 100% on budget<br><span style="font-size:0.85rem;font-weight:400;opacity:0.85;">66% of projects delivered <em>below</em> budget — since 2008.</span></div>
-      <div style="color:rgba(255,255,255,0.6);font-style:italic;font-size:0.9rem;">Industry average: significant cost overruns & delays are the norm.</div>
-    </div>
-
-  </div>
+<div style="margin-bottom:1.25rem;">
+<span class="eyebrow" data-i18n="abt-97">The Self-Perform Difference</span>
+<h3 data-i18n="abt-98" style="font-size:1.4rem;font-weight:700;color:var(--charcoal);margin:0.25rem 0 0;">Why GMS Stands Apart</h3>
 </div>
-
-
-
-
-    </div>
-
-  </div>
+<!-- Header row -->
+<div class="sp-header-row">
+<div></div>
+<div data-i18n="abt-99" style="font-size:0.85rem;font-weight:700;letter-spacing:0.08em;color:var(--green);text-transform:uppercase;">GMS Self-Perform</div>
+<div data-i18n="abt-100" style="font-size:0.85rem;font-weight:700;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase;">Typical EPCM</div>
 </div>
-
-
+<div class="sp-cards">
+<div class="sp-card">
+<div class="sp-aspect" data-i18n="abt-101">Engineering</div>
+<div class="sp-self" data-i18n="abt-102">Coordinated and delivered in-house, integrated with execution.</div>
+<div class="sp-epcm" data-i18n="abt-103">Often split between EPCM and third parties.</div>
+</div>
+<div class="sp-card">
+<div class="sp-aspect" data-i18n="abt-104">Procurement</div>
+<div class="sp-self" data-i18n="abt-105" data-i18n-html="">Direct global sourcing;<br/>logistics managed end-to-end.</div>
+<div class="sp-epcm" data-i18n="abt-106">Multiple contractor layers may add mark-ups.</div>
+</div>
+<div class="sp-card">
+<div class="sp-aspect" data-i18n="abt-107">Construction</div>
+<div class="sp-self" data-i18n="abt-108" data-i18n-html="">Direct hiring of workforce;<br/>lean supervision structure.</div>
+<div class="sp-epcm" data-i18n="abt-109">Contractors execute separate scopes with separate overheads.</div>
+</div>
+<div class="sp-card">
+<div class="sp-aspect" data-i18n="abt-110">Owner Alignment</div>
+<div class="sp-self" data-i18n="abt-111" data-i18n-html="">Owner stays central;<br/>faster decisions, full accountability.</div>
+<div class="sp-epcm" data-i18n="abt-112">Owner manages EPCM plus multiple contractors.</div>
+</div>
+<!-- On-time / On-budget highlight row -->
+<div class="sp-card" style="background:var(--green);border-left:4px solid var(--amber);">
+<div class="sp-aspect" data-i18n="abt-113" style="color:#fff;">Track Record</div>
+<div data-i18n="abt-114" data-i18n-html="" style="color:#fff;font-weight:700;font-size:1rem;">100% on schedule · 100% on budget<br/><span style="font-size:0.85rem;font-weight:400;opacity:0.85;">66% of projects delivered <em>below</em> budget — since 2008.</span></div>
+<div data-i18n="abt-115" style="color:rgba(255,255,255,0.6);font-style:italic;font-size:0.9rem;">Industry average: significant cost overruns &amp; delays are the norm.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- ══════════ TEAM ══════════ -->
-<section id="team" class="page">
-  <div class="mine-bg-wrap page-head-wrap page-head-team">
-    <div class="page-head-inner">
-      <span class="eyebrow">Our People</span>
-      <h2>The Team</h2>
-      <p>Experienced professionals with deep expertise in mining investment, project finance, and resource capital markets.</p>
-    </div>
-  </div><!-- /mine-bg-wrap page-head-wrap -->
-
-
-
-  <div class="team-grid-wrap">
-  <div class="team-grid">
-
-    <div class="member">
-      <div class="member-top">
-        <img class="member-photo" src="img_fa45c38c.jpg" alt="Claude Dufresne">
-        <div>
-          <div class="member-name">Claude Dufresne</div>
-          <div class="member-title">Partner &amp; CEO</div>
-        </div>
-      </div>
-      <p class="member-bio">30 years mining industry experience. Held executive positions at G Mining Services, IAMGOLD and Cambior. Founder of Camet Metallurgy. Mining Engineering at Laval University.</p>
-      <a href="https://www.linkedin.com/in/claude-dufresne-6455171/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:1rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--green)'"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
-    </div>
-
-    <div class="member">
-      <div class="member-top">
-        <img class="member-photo" src="img_37d41a7b.jpg" alt="Andy Whitfield">
-        <div>
-          <div class="member-name">Andy Whitfield</div>
-          <div class="member-title">Investment Manager</div>
-        </div>
-      </div>
-      <p class="member-bio">14 years mining &amp; investment experience. Operating roles with Glencore &amp; ArcelorMittal, investment roles in London &amp; Saudi Arabia including with La Mancha. Camborne School of Mines &amp; Imperial College.</p>
-    </div>
-
-    <div class="member">
-      <div class="member-top">
-        <img class="member-photo" src="img_9b05c1b0.jpg" alt="James Purchase">
-        <div>
-          <div class="member-name">James Purchase</div>
-          <div class="member-title">Head of Geology</div>
-        </div>
-      </div>
-      <p class="member-bio">18 years mining industry experience. Former senior operating and consultancy roles across exploration &amp; resource geology including at Alkem and 6 years with G Mining Services. QP across several commodities.</p>
-      <a href="https://www.linkedin.com/in/jamespurchase/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:1rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--green)'"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
-    </div>
-
-    <div class="member">
-      <div class="member-top">
-        <img class="member-photo" src="img_4e2fc431.jpg" alt="Yutaka Sugawara">
-        <div>
-          <div class="member-name">Yutaka Sugawara</div>
-        </div>
-      </div>
-      <p class="member-bio">18 years mining and investment experience at Sumitomo Corporation, including at San Cristobal and Sierra Gorda operations, plus leading upstream business development of base metals.</p>
-    </div>
-
-    <div class="member">
-      <div class="member-top">
-        <img class="member-photo" src="img_e8ec5b9c.jpg" alt="Ryu Miyashita">
-        <div>
-          <div class="member-name">Ryu Miyashita</div>
-        </div>
-      </div>
-      <p class="member-bio">Mining investment professional at Sumitomo Corporation, with experience in copper project oversight, performance monitoring and participation in technical governance and site-based reviews.</p>
-    </div>
-
-  </div>
-
-  <!-- Board of Directors -->
-  <div class="board-section">
-    <div class="board-inner">
-      <div class="board-header">
-        <span class="eyebrow">Governance</span>
-        <h2>Board of Directors</h2>
-      </div>
-      <div class="board-grid">
-        <div class="board-member">
-          <img class="board-photo" src="bod_koji.jpg" alt="Koji Watanabe">
-          <div class="board-name">Koji Watanabe</div>
-          <div class="board-org">Sumitomo Corporation</div>
-        </div>
-        <div class="board-member">
-          <img class="board-photo" src="bod_thomas.jpg" alt="Thomas Elliott">
-          <div class="board-name">Thomas Elliott</div>
-          <div class="board-org">Sumitomo Corporation</div>
-          <a href="https://www.linkedin.com/in/elliottthomas/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.75rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--green)'"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
-        </div>
-        <div class="board-member">
-          <img class="board-photo" src="bod_mathieu.jpg" alt="Mathieu Gignac">
-          <div class="board-name">Mathieu Gignac</div>
-          <div class="board-org">G Mining Services</div>
-          <a href="https://www.linkedin.com/in/mathieu-gignac-7973892a/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.75rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--green)'"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
-        </div>
-        <div class="board-member">
-          <img class="board-photo" src="bod_michael.jpg" alt="Michael Gignac">
-          <div class="board-name">Michael Gignac</div>
-          <div class="board-org">G Mining Services</div>
-          <a href="https://www.linkedin.com/in/michael-gignac-931198161/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.75rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--green)'"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </div><!-- /team-grid -->
-  </div><!-- /team-grid-wrap -->
-
-  
+<section class="page" id="team">
+<div class="mine-bg-wrap page-head-wrap page-head-team">
+<div class="page-head-inner">
+<span class="eyebrow" data-i18n="tm-01">Our People</span>
+<h2 data-i18n="tm-02">The Team</h2>
+<p data-i18n="tm-03">Experienced professionals with deep expertise in mining investment, project finance, and resource capital markets.</p>
+</div>
+</div><!-- /mine-bg-wrap page-head-wrap -->
+<div class="team-grid-wrap">
+<div class="team-grid">
+<div class="member">
+<div class="member-top">
+<img alt="Claude Dufresne" class="member-photo" src="img_fa45c38c.jpg"/>
+<div>
+<div class="member-name">Claude Dufresne</div>
+<div class="member-title" data-i18n="tm-04">Partner &amp; CEO</div>
+</div>
+</div>
+<p class="member-bio" data-i18n="tm-05">35 years mining industry experience. Held executive positions at G Mining Services, IAMGOLD and Cambior. Founder of Camet Metallurgy. Graduate of Laval University in mining engineering.</p>
+<a href="https://www.linkedin.com/in/claude-dufresne-6455171/" onmouseout="this.style.color='var(--green)'" onmouseover="this.style.color='var(--amber)'" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:1rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);text-decoration:none;transition:color 0.2s;" target="_blank"><svg fill="currentColor" height="13" viewbox="0 0 24 24" width="13" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg> LinkedIn</a>
+</div>
+<div class="member">
+<div class="member-top">
+<img alt="Andy Whitfield" class="member-photo" src="img_37d41a7b.jpg"/>
+<div>
+<div class="member-name">Andy Whitfield</div>
+<div class="member-title" data-i18n="tm-06">Investment Manager</div>
+</div>
+</div>
+<p class="member-bio" data-i18n="tm-07">15 years mining &amp; investment experience. Operating roles with Glencore &amp; ArcelorMittal, as well as investment roles in London &amp; Saudi Arabia including with La Mancha. Graduate of Camborne School of Mines and Imperial College London.</p>
+</div>
+<div class="member">
+<div class="member-top">
+<img alt="James Purchase" class="member-photo" src="img_9b05c1b0.jpg"/>
+<div>
+<div class="member-name">James Purchase</div>
+<div class="member-title" data-i18n="tm-08">Head of Geology</div>
+</div>
+</div>
+<p class="member-bio" data-i18n="tm-09">20 years mining industry experience. Former senior operating and consultancy roles across exploration &amp; resource geology, including at Alkem and at G Mining Services.</p>
+<a href="https://www.linkedin.com/in/jamespurchase/" onmouseout="this.style.color='var(--green)'" onmouseover="this.style.color='var(--amber)'" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:1rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);text-decoration:none;transition:color 0.2s;" target="_blank"><svg fill="currentColor" height="13" viewbox="0 0 24 24" width="13" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg> LinkedIn</a>
+</div>
+<div class="member">
+<div class="member-top">
+<img alt="Yutaka Sugawara" class="member-photo" src="img_4e2fc431.jpg"/>
+<div>
+<div class="member-name">Yutaka Sugawara</div>
+</div>
+</div>
+<p class="member-bio" data-i18n="tm-11">18 years mining sector and investment experience at Sumitomo Corporation, including at San Cristobal and Sierra Gorda operations, plus business development in base metals.</p>
+</div>
+<div class="member">
+<div class="member-top">
+<img alt="Ryu Miyashita" class="member-photo" src="img_e8ec5b9c.jpg"/>
+<div>
+<div class="member-name">Ryu Miyashita</div>
+</div>
+</div>
+<p class="member-bio" data-i18n="tm-13">Mining investment professional at Sumitomo Corporation, with experience in copper project oversight, performance monitoring, technical governance and site-based project reviews.</p>
+</div>
+</div>
+<!-- Board of Directors -->
+<div class="board-section">
+<div class="board-inner">
+<div class="board-header">
+<span class="eyebrow" data-i18n="tm-15">Governance</span>
+<h2 data-i18n="tm-16">Board of Directors</h2>
+</div>
+<div class="board-grid">
+<div class="board-member">
+<img alt="Koji Watanabe" class="board-photo" src="bod_koji.jpg"/>
+<div class="board-name">Koji Watanabe</div>
+<div class="board-org">Sumitomo Corporation</div>
+</div>
+<div class="board-member">
+<img alt="Thomas Elliott" class="board-photo" src="bod_thomas.jpg"/>
+<div class="board-name">Thomas Elliott</div>
+<div class="board-org">Sumitomo Corporation</div>
+<a href="https://www.linkedin.com/in/elliottthomas/" onmouseout="this.style.color='var(--green)'" onmouseover="this.style.color='var(--amber)'" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.75rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);text-decoration:none;transition:color 0.2s;" target="_blank"><svg fill="currentColor" height="13" viewbox="0 0 24 24" width="13" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg> LinkedIn</a>
+</div>
+<div class="board-member">
+<img alt="Mathieu Gignac" class="board-photo" src="bod_mathieu.jpg"/>
+<div class="board-name">Mathieu Gignac</div>
+<div class="board-org" data-i18n="tm-18">G Mining Services</div>
+<a href="https://www.linkedin.com/in/mathieu-gignac-7973892a/" onmouseout="this.style.color='var(--green)'" onmouseover="this.style.color='var(--amber)'" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.75rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);text-decoration:none;transition:color 0.2s;" target="_blank"><svg fill="currentColor" height="13" viewbox="0 0 24 24" width="13" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg> LinkedIn</a>
+</div>
+<div class="board-member">
+<img alt="Michael Gignac" class="board-photo" src="bod_michael.jpg"/>
+<div class="board-name">Michael Gignac</div>
+<div class="board-org" data-i18n="tm-18">G Mining Services</div>
+<a href="https://www.linkedin.com/in/michael-gignac-931198161/" onmouseout="this.style.color='var(--green)'" onmouseover="this.style.color='var(--amber)'" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.75rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);text-decoration:none;transition:color 0.2s;" target="_blank"><svg fill="currentColor" height="13" viewbox="0 0 24 24" width="13" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg> LinkedIn</a>
+</div>
+</div>
+</div>
+</div><!-- /team-grid -->
+</div><!-- /team-grid-wrap -->
 </section>
-
 <!-- ══════════ MEDIA ══════════ -->
-<section id="media" class="page">
-  <div class="mine-bg-wrap page-head-wrap page-head-media">
-    <div class="page-head-inner">
-      <span class="eyebrow">News &amp; Press</span>
-      <h2>Media</h2>
-      <p>Press releases and announcements from G Mining Capital.</p>
-    </div>
-  </div><!-- /mine-bg-wrap page-head-wrap -->
-
-  <div class="press-list">
-    <div class="press-item">
-      <div class="press-meta">
-        <span class="press-tag">Press Release</span>
-        <span class="press-date">June 2, 2026</span>
-      </div>
-      <div class="press-body">
-        <div class="press-title">Tintina Mines Announces C$91 Million Private Placement and Strategic Partnership with the Gignac Family and Sumitomo Corporation for the Development of the Domeyko Sulfuros Copper-Gold Project in Chile</div>
-        <a href="https://tintinamines.com/wp-content/uploads/2026/06/20260602_TTS_Announces-C91M-Private-Placement-and-Partnership_Gignac-and-Sumitomo-Corp-1.pdf" target="_blank" rel="noopener" class="press-link">Read full release ↗</a>
-      </div>
-    </div>
-    <div class="subscribe-wrap" style="margin-top:2rem;">
-      <p class="subscribe-label">Stay informed — subscribe to receive updates directly.</p>
-      <form class="subscribe-form" id="subscribe-form" action="https://4b2d3eeb.sibforms.com/serve/MUIFAF5t2oJddG86-4w6HrOKPP1qpa5O6KFyiJOWnlwabVzlELQjL31w-XAMrby-KXOPXVrwu-x0HICO8AEGOqRec-hVZvTplxSHi5zjrtOvBYaz0bQvO-xkbw9hgVXbTi8Amd6gLYKt7ArCrxfXZ8mAlBiElOFgAtLIm-EzY573mjBXAgMTA977wyrwCSojGwHVuayAUYLPL2FLHg==" method="POST">
-        <input type="text" name="email_address_check" value="" style="display:none"/>
-        <input type="hidden" name="locale" value="en"/>
-        <input type="hidden" name="html_type" value="simple"/>
-        <input class="fi subscribe-input" type="email" name="EMAIL" required placeholder="your@email.com"/>
-        <button class="btn" type="submit">Subscribe</button>
-      </form>
-      <div class="subscribe-ok" id="subscribe-ok">✓ Thank you. You'll receive our updates by email.</div>
-    </div>
-  </div>
-
-  
+<section class="page" id="media">
+<div class="mine-bg-wrap page-head-wrap page-head-media">
+<div class="page-head-inner">
+<span class="eyebrow" data-i18n="med-01">News &amp; Press</span>
+<h2 data-i18n="nav-04">Media</h2>
+<p data-i18n="med-03">Press releases and announcements from G Mining Capital.</p>
+</div>
+</div><!-- /mine-bg-wrap page-head-wrap -->
+<div class="press-list">
+<div class="press-item">
+<div class="press-meta">
+<span class="press-tag" data-i18n="med-04">Press Release</span>
+<span class="press-date" data-i18n="med-05">June 2, 2026</span>
+</div>
+<div class="press-body">
+<div class="press-title" data-i18n="med-06">Tintina Mines Announces C$91 Million Private Placement and Strategic Partnership with the Gignac Family and Sumitomo Corporation for the Development of the Domeyko Sulfuros Copper-Gold Project in Chile</div>
+<a class="press-link" data-i18n="med-07" href="https://tintinamines.com/wp-content/uploads/2026/06/20260602_TTS_Announces-C91M-Private-Placement-and-Partnership_Gignac-and-Sumitomo-Corp-1.pdf" rel="noopener" target="_blank">Read full release ↗</a>
+</div>
+</div>
+<div class="subscribe-wrap" style="margin-top:2rem;">
+<p class="subscribe-label" data-i18n="med-08">Stay informed — subscribe to receive updates directly.</p>
+<form action="https://4b2d3eeb.sibforms.com/serve/MUIFAF5t2oJddG86-4w6HrOKPP1qpa5O6KFyiJOWnlwabVzlELQjL31w-XAMrby-KXOPXVrwu-x0HICO8AEGOqRec-hVZvTplxSHi5zjrtOvBYaz0bQvO-xkbw9hgVXbTi8Amd6gLYKt7ArCrxfXZ8mAlBiElOFgAtLIm-EzY573mjBXAgMTA977wyrwCSojGwHVuayAUYLPL2FLHg==" class="subscribe-form" id="subscribe-form" method="POST">
+<input name="email_address_check" style="display:none" type="text" value=""/>
+<input name="locale" type="hidden" value="en"/>
+<input name="html_type" type="hidden" value="simple"/>
+<input class="fi subscribe-input" data-i18n-ph="con-22" name="EMAIL" placeholder="your@email.com" required="" type="email"/>
+<button class="btn" data-i18n="med-10" type="submit">Subscribe</button>
+</form>
+<div class="subscribe-ok" data-i18n="med-11" id="subscribe-ok">✓ Thank you. You'll receive our updates by email.</div>
+</div>
+</div>
 </section>
-
 <!-- ══════════ CONTACT ══════════ -->
-<section id="contact" class="page">
-  <div class="mine-bg-wrap page-head-wrap page-head-contact">
-    <div class="page-head-inner">
-      <span class="eyebrow">Get in Touch</span>
-      <h2>Contact</h2>
-      <p>We welcome enquiries from mining companies seeking capital solutions and from investors.</p>
-    </div>
-  </div><!-- /mine-bg-wrap page-head-wrap -->
-
-  <div class="contact-wrap">
-    <div class="contact-info">
-      <div>
-        <div class="ci-label">Office</div>
-        <div class="ci-value">
-          2000 Rue de l'Éclipse, Level 5<br>
-          Brossard, QC J4Z 0S2<br>
+<section class="page" id="contact">
+<div class="mine-bg-wrap page-head-wrap page-head-contact">
+<div class="page-head-inner">
+<span class="eyebrow" data-i18n="con-01">Get in Touch</span>
+<h2 data-i18n="nav-05">Contact</h2>
+<p data-i18n="con-03">We welcome enquiries from mining companies seeking capital solutions and from investors.</p>
+</div>
+</div><!-- /mine-bg-wrap page-head-wrap -->
+<div class="contact-wrap">
+<div class="contact-info">
+<div>
+<div class="ci-label" data-i18n="con-04">Office</div>
+<div class="ci-value" data-i18n="con-05" data-i18n-html="">
+          2000 Rue de l'Éclipse, Level 5<br/>
+          Brossard, QC J4Z 0S2<br/>
           Canada
         </div>
-      </div>
-      <div>
-        <div class="ci-label">Representative</div>
-        <div class="ci-value">Claude Dufresne</div>
-      </div>
-      <div>
-        <div class="ci-label">LinkedIn</div>
-        <div class="ci-value">
-          <a href="https://ca.linkedin.com/company/g-mining-capital" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.5rem;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+</div>
+<div>
+<div class="ci-label" data-i18n="con-06">Representative</div>
+<div class="ci-value">Claude Dufresne</div>
+</div>
+<div>
+<div class="ci-label">LinkedIn</div>
+<div class="ci-value">
+<a href="https://ca.linkedin.com/company/g-mining-capital" rel="noopener" style="display:inline-flex;align-items:center;gap:0.5rem;" target="_blank">
+<svg fill="currentColor" height="16" style="flex-shrink:0;" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
             G Mining Capital
           </a>
-        </div>
-      </div>
-    </div>
-
-    <form class="c-form" id="c-form" action="https://formspree.io/f/xqenolog" method="POST">
-      <div class="form-row">
-        <div class="fg">
-          <label class="fl" for="f-firstname">First Name *</label>
-          <input class="fi" type="text" id="f-firstname" name="first_name" required placeholder="First name"/>
-        </div>
-        <div class="fg">
-          <label class="fl" for="f-lastname">Last Name *</label>
-          <input class="fi" type="text" id="f-lastname" name="last_name" required placeholder="Last name"/>
-        </div>
-      </div>
-      <div class="fg">
-        <label class="fl" for="f-company">Company</label>
-        <input class="fi" type="text" id="f-company" name="company" placeholder="Company name"/>
-      </div>
-      <div class="fg">
-        <label class="fl" for="f-email">Email *</label>
-        <input class="fi" type="email" id="f-email" name="email" required placeholder="your@email.com"/>
-      </div>
-      <div class="fg">
-        <label class="fl" for="f-subject">Subject</label>
-        <input class="fi" type="text" id="f-subject" name="subject" placeholder="How can we help?"/>
-      </div>
-      <div class="fg">
-        <label class="fl" for="f-msg">Message *</label>
-        <textarea class="ft" id="f-msg" name="message" required placeholder="Tell us about your project or inquiry..."></textarea>
-      </div>
-      <div class="form-foot">
-        <button class="btn" type="submit">Send Message</button>
-        <span class="form-note">* Required. We respond within 2 business days.</span>
-      </div>
-      <div class="form-ok" id="form-ok">✓ Thank you. We'll be in touch shortly.</div>
-    </form>
-  </div>
-
-  
+</div>
+</div>
+</div>
+<form action="https://formspree.io/f/xqenolog" class="c-form" id="c-form" method="POST">
+<div class="form-row">
+<div class="fg">
+<label class="fl" data-i18n="con-08" for="f-firstname">First Name *</label>
+<input class="fi" data-i18n-ph="con-19" id="f-firstname" name="first_name" placeholder="First name" required="" type="text"/>
+</div>
+<div class="fg">
+<label class="fl" data-i18n="con-09" for="f-lastname">Last Name *</label>
+<input class="fi" data-i18n-ph="con-20" id="f-lastname" name="last_name" placeholder="Last name" required="" type="text"/>
+</div>
+</div>
+<div class="fg">
+<label class="fl" data-i18n="con-10" for="f-company">Company</label>
+<input class="fi" data-i18n-ph="con-21" id="f-company" name="company" placeholder="Company name" type="text"/>
+</div>
+<div class="fg">
+<label class="fl" data-i18n="con-11" for="f-email">Email *</label>
+<input class="fi" data-i18n-ph="con-22" id="f-email" name="email" placeholder="your@email.com" required="" type="email"/>
+</div>
+<div class="fg">
+<label class="fl" data-i18n="con-12" for="f-subject">Subject</label>
+<input class="fi" data-i18n-ph="con-17" id="f-subject" name="subject" placeholder="How can we help?" type="text"/>
+</div>
+<div class="fg">
+<label class="fl" data-i18n="con-13" for="f-msg">Message *</label>
+<textarea class="ft" data-i18n-ph="con-18" id="f-msg" name="message" placeholder="Tell us about your project or inquiry..." required=""></textarea>
+</div>
+<div class="form-foot">
+<button class="btn" data-i18n="con-14" type="submit">Send Message</button>
+<span class="form-note" data-i18n="con-15">* Required. We respond within 2 business days.</span>
+</div>
+<div class="form-ok" data-i18n="con-16" id="form-ok">✓ Thank you. We'll be in touch shortly.</div>
+</form>
+</div>
 </section>
-
 <script>
 // ── Navigation ──────────────────────────────
 function go(id, skipHistory) {
@@ -2900,41 +2874,39 @@ function acceptCookies() {
   } catch(e) {}
 })();
 </script>
-
 <!-- ══════════ COOKIE BANNER ══════════ -->
 <div id="cookie-banner">
-  <div class="cookie-banner-top">
-    <span class="cookie-title">Cookies</span>
-    <button class="cookie-close" onclick="document.getElementById('cookie-banner').classList.add('hidden')" aria-label="Close">✕</button>
-  </div>
-  <p class="cookie-text">We use cookies to improve your experience. See our <a href="#">Privacy Policy</a>.</p>
-  <button class="cookie-accept" onclick="acceptCookies()">Accept</button>
+<div class="cookie-banner-top">
+<span class="cookie-title" data-i18n="sys-01">Cookies</span>
+<button aria-label="Close" class="cookie-close" onclick="document.getElementById('cookie-banner').classList.add('hidden')">✕</button>
+</div>
+<p class="cookie-text" data-i18n="sys-02" data-i18n-html="">We use cookies to improve your experience. See our <a data-i18n="sys-03" href="#">Privacy Policy</a>.</p>
+<button class="cookie-accept" data-i18n="sys-04" onclick="acceptCookies()">Accept</button>
 </div>
 <footer>
-    <div class="footer-inner">
-      <div class="logo">
-<img src="img_f7b1e9de.png" alt="G Mining Capital" style="height:44px;width:auto;display:block;filter:brightness(0) invert(1) sepia(1) saturate(0.5) hue-rotate(0deg) brightness(1.5);">
-      </div>
-      <nav class="footer-nav">
-        <a onclick="go('overview')">Home</a>
-        <a onclick="go('about')">About</a>
-        <a onclick="go('team')">Team</a>
-        <a onclick="go('media')">Media</a>
-        <a onclick="go('contact')">Contact</a>
-        <a href="https://ca.linkedin.com/company/g-mining-capital" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.4rem;">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+<div class="footer-inner">
+<div class="logo">
+<img alt="G Mining Capital" src="img_f7b1e9de.png" style="height:44px;width:auto;display:block;filter:brightness(0) invert(1) sepia(1) saturate(0.5) hue-rotate(0deg) brightness(1.5);"/>
+</div>
+<nav class="footer-nav">
+<a data-i18n="nav-01" onclick="go('overview')">Home</a>
+<a data-i18n="nav-02" onclick="go('about')">About</a>
+<a data-i18n="nav-03" onclick="go('team')">Team</a>
+<a data-i18n="nav-04" onclick="go('media')">Media</a>
+<a data-i18n="nav-05" onclick="go('contact')">Contact</a>
+<a href="https://ca.linkedin.com/company/g-mining-capital" rel="noopener" style="display:inline-flex;align-items:center;gap:0.4rem;" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
           LinkedIn
         </a>
-      </nav>
-      <p class="footer-copy">© 2025 G Mining Capital.<br>All rights reserved. Brossard, Québec, Canada.</p>
-    </div>
-  </footer>
+</nav>
+<p class="footer-copy" data-i18n="sys-05" data-i18n-html="">© 2025 G Mining Capital.<br/>All rights reserved. Brossard, Québec, Canada.</p>
+</div>
+</footer>
 <!-- Mobile-only section jump nav -->
-<button id="section-nav-btn" onclick="toggleSectionNav()" aria-label="Jump to section">
-  <span></span><span></span><span></span>
+<button aria-label="Jump to section" id="section-nav-btn" onclick="toggleSectionNav()">
+<span></span><span></span><span></span>
 </button>
 <div id="section-nav-panel"></div>
-
 <script>
 function buildSectionNav() {
   const panel = document.getElementById('section-nav-panel');
@@ -2968,6 +2940,429 @@ window.addEventListener('scroll', function() {
   document.getElementById('section-nav-panel').classList.remove('open');
 }, { passive: true });
 </script>
+<script>
+/* ══════════ i18n (EN / FR / ES) ══════════
+   EN lives in the markup. FR and ES live in I18N below.
+   Keys match the IDs in GMC_Website_Copy_Deck_EN-FR-ES (lowercased). */
+const I18N = {
+ "fr": {
+  "meta-02": "G Mining Capital (GMC) est une société d’investissement minier axée sur le cuivre, établie à Montréal, issue d’une coentreprise entre Life of Mine Investments, Sumitomo Corporation et la direction de GMC.",
+  "meta-03": "Société d’investissement minier axée sur le cuivre, établie à Montréal.",
+  "nav-01": "Accueil",
+  "nav-02": "À propos",
+  "nav-03": "Équipe",
+  "nav-04": "Médias",
+  "nav-05": "Contact",
+  "home-01": "Investissement minier spécialisé",
+  "home-02": "Créer de la valeur<br>dans des actifs miniers<br>de <em>qualité</em>",
+  "home-03": "G Mining Capital identifie, évalue et poursuit des occasions d’investissement minier en combinant le capital de ses partenaires, une expertise opérationnelle et une gouvernance institutionnelle pour faire progresser les projets de façon responsable, du développement jusqu’à la production.",
+  "home-05": "Fondée",
+  "home-06": "Coentreprise",
+  "home-08": "Montréal",
+  "home-09": "Québec, Canada",
+  "home-10": "À propos de GMC",
+  "home-11": "G Mining Capital est une société d’investissement minier spécialisée — une coentreprise entre le G Mining Group de la famille Gignac et Sumitomo Corporation, réunissant une expertise de calibre mondial en construction de mines et un capital institutionnel international.",
+  "home-12": "En savoir plus →",
+  "home-13": "Notre équipe",
+  "home-14": "GMC a réuni une équipe expérimentée de professionnels en finance minière, technique et opérationnelle — avec une expertise concrète sur l’ensemble du cycle de vie des projets, du développement jusqu’à la production.",
+  "home-16": "Suivez les dernières nouvelles, annonces et mises à jour de G Mining Capital et du G Mining Group.",
+  "home-17": "Pour en savoir plus sur<br>G Mining Capital",
+  "home-18": "Nous joindre",
+  "abt-01": "Qui nous sommes",
+  "abt-02": "À la croisée de l’<em>expertise</em> et du <em>capital</em>",
+  "abt-03": "G Mining Capital est une société d’investissement spécialisée constituée en coentreprise — une combinaison unique d’expertise de calibre mondial en construction de mines et de capital institutionnel international, réunies par un engagement commun envers la création de valeur responsable et durable dans le secteur minier.",
+  "abt-04": "Ce que nous faisons",
+  "abt-05": "Repérer.<br><span class=\"mission-accent\">Évaluer.</span><br>Investir.",
+  "abt-06": "GMC repère, évalue et saisit des occasions d’investissement minier — en structurant des transactions en position minoritaire ou de contrôle, à toutes les étapes du cycle de vie des projets.",
+  "abt-07": "Déploiement de capital",
+  "abt-08": "Investissements minoritaires et de contrôle dans des actifs miniers de qualité, du développement à la production.",
+  "abt-09": "Expertise opérationnelle",
+  "abt-10": "Partenariat actif avec les équipes de direction — appuyé par l’expérience minière concrète des partenaires de GMC.",
+  "abt-11": "Gouvernance institutionnelle",
+  "abt-12": "Discipline d’investissement rigoureuse et reddition de comptes transparente, conformes aux meilleures pratiques internationales.",
+  "abt-13": "Approche d’investissement",
+  "abt-14": "Investissements minoritaires",
+  "abt-15": "Participations minoritaires souples, structurées pour accompagner les sociétés minières du développement à la production, sans déplacer l’actionnariat en place.",
+  "abt-16": "Investissements de contrôle",
+  "abt-17": "Transactions en position de contrôle où l’expertise opérationnelle et la gouvernance institutionnelle de GMC peuvent générer de la valeur, du développement à la production.",
+  "abt-18": "Structuration de transactions",
+  "abt-19": "Structures de transaction sur mesure, adaptées au stade d’avancement, à la juridiction et aux besoins en capital de chaque actif — du développement en phase initiale aux mines en production.",
+  "abt-21": "Partenariat actif avec les équipes de direction, mettant à profit l’expérience minière concrète des partenaires de GMC pour faire progresser les projets de façon responsable et efficace.",
+  "abt-22": "Domaines d’intérêt",
+  "abt-23": "Axés sur le cuivre.<br>Recherchés partout dans le monde.",
+  "abt-24": "Le cuivre constitue la principale matière première visée par GMC — un matériau essentiel à l’électrification et à la transition énergétique mondiale. Nous étudions de façon sélective l’or et d’autres métaux de base lorsque les occasions correspondent à notre thèse d’investissement et à nos exigences de rendement.",
+  "abt-25": "◆ Cuivre",
+  "abt-26": "Or",
+  "abt-27": "Métaux de base",
+  "abt-28": "Minéraux critiques",
+  "abt-29": "Amériques",
+  "abt-30": "Afrique australe",
+  "abt-31": "Asie-Pacifique",
+  "abt-32": "Europe",
+  "abt-33": "Structure de la coentreprise",
+  "abt-34": "Coentreprise avec Sumitomo Corporation · Fondée en 2025",
+  "abt-35": "45 %",
+  "abt-37": "Famille Gignac · LOMI",
+  "abt-38": "Groupe familial de développement minier. Pilier technique et opérationnel de GMC par l’entremise de G Services Miniers.",
+  "abt-39": "Société d’investissement spécialisée",
+  "abt-40": "+ 10 % Direction",
+  "abt-43": "住友商事 · Tokyo",
+  "abt-44": "L’une des principales entreprises japonaises de commerce et d’investissement intégrés, présente dans plus de 130 pays.",
+  "abt-45": "Le groupe derrière GMC",
+  "abt-47": "Famille Gignac · Fondé en 2006",
+  "abt-48": "Le G Mining Group est un groupe familial de développement minier exploité par la famille Gignac depuis sa création — réuni par une expertise commune : bâtir et exploiter des mines de façon sécuritaire, en respectant les budgets et les échéanciers.",
+  "abt-49": "<strong>G Services Miniers (« GMS »)</strong> — Le cœur technique et humain du groupe. Fondée en 2006 par Louis Gignac, intronisé au Temple de la renommée du secteur minier canadien en 2016. Firme de conseil multidisciplinaire couvrant tout le cycle de vie des projets miniers, du terrain vierge à l’exploitation. <a href=\"https://gmining.com/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--amber);text-decoration:underline;text-underline-offset:2px;\">gmining.com ↗</a>",
+  "abt-50": "<strong>G Mining Ventures</strong> — Producteur d’or coté en bourse et véhicule de développement de projets. <a href=\"https://gmin.gold/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--amber);text-decoration:underline;text-underline-offset:2px;\">gmin.gold ↗</a>",
+  "abt-51": "<strong>Autres entités</strong> — Dont Vardev Development Group, actif dans des projets d’or et de granulats.",
+  "abt-52": "Le chef de la direction de GMC, Claude Dufresne, a occupé des postes de direction chez GMS avant de cofonder G Mining Capital, ce qui assure une relation opérationnelle étroite entre GMC et l’ensemble du groupe.",
+  "abt-55": "Partenaire stratégique",
+  "abt-57": "住友商事 · Fondée en 1919",
+  "abt-59": "Pays",
+  "abt-61": "Ans d’histoire",
+  "abt-62": "L’esprit d’entreprise Sumitomo",
+  "abt-63": "<span style=\"font-family:Georgia,serif;font-weight:700;\">« Enrichir les vies et le monde »</span> — Nous ne recherchons jamais le gain facile. L’intégrité et une forte unité sont des principes qui nous sont chers et à partir desquels nous créons de la valeur pour la société.",
+  "abt-64": "Unie par-delà les régions, les cultures et les générations, Sumitomo cultive les occasions, relie les possibilités et bâtit un avenir meilleur grâce à la passion, à la détermination et à des valeurs durables.",
+  "abt-65": "Sumitomo Corporation est l’un des principaux <em>sōgō shōsha</em> du Japon — ces entreprises de commerce et d’investissement intégrés dont l’héritage est enraciné dans l’esprit d’entreprise Sumitomo. Avec des bureaux et des activités dans plus de 130 pays, Sumitomo allie la détention d’actifs physiques à des capacités de commercialisation, de chaîne d’approvisionnement et de financement dans un large éventail de secteurs.",
+  "abt-66": "Dans le secteur minier, Sumitomo adopte une approche à long terme : elle acquiert des participations minoritaires en vue de bâtir des partenariats durables avec les exploitants majoritaires. Le partenariat avec GMC témoigne de sa volonté d’élargir sa présence en investissement minier au moyen d’un véhicule dédié, axé sur les opérations.",
+  "abt-67": "Réseau mondial",
+  "abt-68": "Plus de 130 pays, avec des pôles de négoce à Tokyo, Singapour, Londres et New York — l’un des réseaux d’affaires intégrés les plus étendus au monde.",
+  "abt-69": "Chaîne minière intégrée",
+  "abt-70": "Détention d’actifs miniers physiques combinée à la commercialisation des matières premières, à la chaîne d’approvisionnement et à des capacités opérationnelles dans les métaux de base et précieux.",
+  "abt-71": "Partenariat à long terme",
+  "abt-72": "Mandatée pour acquérir des participations minoritaires et bâtir des partenariats durables — reconnue mondialement comme partenaire à long terme de choix pour les exploitants et les promoteurs miniers.",
+  "abt-73": "Partenaire technique",
+  "abt-75": "Plan Better, Build Together · Constructeur de mines en autoexécution",
+  "abt-76": "La mission de GMS",
+  "abt-77": "« Bâtir et entretenir des relations à long terme<br>tout en créant de la valeur pour nos parties prenantes. »",
+  "abt-78": "Guidée par les valeurs de respect, d’excellence, de famille, d’intégrité et de travail d’équipe, GMS s’intègre à l’équipe du client pour réaliser elle-même le développement des projets et bâtir des mines adaptées aux besoins, de façon sécuritaire, en respectant les budgets et les échéanciers.",
+  "abt-79": "Compétences clés",
+  "abt-80": "Compétences de G Services Miniers",
+  "abt-81": "Géologie et ressources",
+  "abt-82": "Interprétation géologique, modélisation des ressources, estimation des réserves, contrôle des teneurs et réconciliation.",
+  "abt-83": "Ingénierie minière",
+  "abt-84": "Conception à ciel ouvert et souterraine, sélection des équipements, optimisation de la production et planification de la durée de vie de la mine.",
+  "abt-85": "Métallurgie et traitement",
+  "abt-86": "Études de conception du traitement des minerais, supervision des essais métallurgiques, sélection des équipements et optimisation des procédés.",
+  "abt-87": "Ingénierie détaillée",
+  "abt-88": "Ingénierie civile, mécanique, électrique et d’automatisation, intégrée aux exigences d’exécution.",
+  "abt-89": "Gestion de la construction",
+  "abt-90": "Planification et exécution, contrôle de projet, assurance et contrôle de la qualité (QA/QC), sécurité, mise en service et soutien à la montée en puissance.",
+  "abt-91": "Chaîne d’approvisionnement et logistique",
+  "abt-92": "Approvisionnement et achats à l’échelle mondiale, relance des commandes, gestion de la qualité et contrôle des stocks jusqu’au site.",
+  "abt-93": "Études économiques",
+  "abt-94": "Évaluation économique préliminaire, étude de préfaisabilité et étude de faisabilité (PEA/PFS/FS), estimation des CAPEX et des OPEX, études d’expansion et modélisation économique.",
+  "abt-95": "Audits et vérification diligente",
+  "abt-96": "Vérification diligente d’acquisition et de financement, revues par les pairs et revues opérationnelles.",
+  "abt-97": "La différence de l’autoexécution",
+  "abt-98": "Ce qui distingue GMS",
+  "abt-99": "GMS – autoexécution",
+  "abt-100": "EPCM classique",
+  "abt-101": "Ingénierie",
+  "abt-102": "Coordonnée et réalisée à l’interne, intégrée à l’exécution.",
+  "abt-103": "Souvent partagée entre le gestionnaire EPCM et des tiers.",
+  "abt-104": "Approvisionnement",
+  "abt-105": "Approvisionnement mondial direct;<br>logistique gérée de bout en bout.",
+  "abt-106": "Les multiples paliers d’entrepreneurs peuvent ajouter des marges.",
+  "abt-107": "Construction",
+  "abt-108": "Embauche directe de la main-d’œuvre;<br>structure de supervision allégée.",
+  "abt-109": "Les entrepreneurs exécutent des lots distincts, chacun avec ses propres frais généraux.",
+  "abt-110": "Alignement avec le propriétaire",
+  "abt-111": "Le propriétaire demeure au centre;<br>décisions plus rapides et responsabilité entière.",
+  "abt-112": "Le propriétaire gère le gestionnaire EPCM en plus de plusieurs entrepreneurs.",
+  "abt-113": "Bilan",
+  "abt-114": "100 % dans les délais · 100 % dans les budgets<br><span style=\"font-size:0.85rem;font-weight:400;opacity:0.85;\">66 % des projets livrés <em>sous</em> le budget — depuis 2008.</span>",
+  "abt-115": "Moyenne du secteur : les dépassements de coûts importants et les retards sont la norme.",
+  "tm-01": "Nos gens",
+  "tm-02": "L’équipe",
+  "tm-03": "Des professionnels chevronnés possédant une solide expertise en investissement minier, en financement de projets et sur les marchés des capitaux du secteur des ressources.",
+  "tm-04": "Associé et chef de la direction",
+  "tm-05": "35 ans d’expérience dans l’industrie minière. A occupé des postes de direction chez G Services Miniers, IAMGOLD et Cambior. Fondateur de Camet Metallurgy. Diplômé de l’Université Laval en génie minier.",
+  "tm-06": "Directeur des investissements",
+  "tm-07": "15 ans d’expérience en exploitation minière et en investissement. Postes d’exploitation chez Glencore et ArcelorMittal, ainsi que des postes en investissement à Londres et en Arabie saoudite, notamment chez La Mancha. Diplômé de la Camborne School of Mines et de l’Imperial College London.",
+  "tm-08": "Chef de la géologie",
+  "tm-09": "20 ans d’expérience dans l’industrie minière. A occupé des postes de direction en exploitation et en conseil dans les domaines de l’exploration et de la géologie des ressources, notamment chez Alkem et chez G Services Miniers.",
+  "tm-11": "18 ans d’expérience dans le secteur minier et en investissement chez Sumitomo Corporation, notamment dans les projets San Cristobal et Sierra Gorda, en plus d’avoir effectué du développement d’affaires dans les métaux de base.",
+  "tm-13": "Professionnel de l’investissement minier chez Sumitomo Corporation, doté d’une expérience en supervision de projets cuprifères, en suivi de la performance ainsi qu’en gouvernance technique et en revues de projets sur le terrain.",
+  "tm-15": "Gouvernance",
+  "tm-16": "Conseil d’administration",
+  "med-01": "Nouvelles et presse",
+  "med-03": "Communiqués de presse et annonces de G Mining Capital.",
+  "med-04": "Communiqué de presse",
+  "med-05": "2 juin 2026",
+  "med-06": "Tintina Mines annonce un placement privé de 91 M$ CA et un partenariat stratégique avec la famille Gignac et Sumitomo Corporation pour le développement du projet cuivre-or Domeyko Sulfuros, au Chili",
+  "med-07": "Lire le communiqué complet ↗",
+  "med-08": "Restez informé — abonnez-vous pour recevoir nos mises à jour directement.",
+  "med-10": "S’abonner",
+  "med-11": "✓ Merci. Vous recevrez nos mises à jour par courriel.",
+  "con-01": "Communiquez avec nous",
+  "con-03": "Nous accueillons les demandes des sociétés minières à la recherche de solutions de capital, ainsi que celles des investisseurs.",
+  "con-04": "Bureau",
+  "con-05": "2000, rue de l’Éclipse, 5e étage<br>Brossard (Québec) J4Z 0S2<br>Canada",
+  "con-06": "Personne-ressource",
+  "con-08": "Prénom *",
+  "con-09": "Nom *",
+  "con-10": "Entreprise",
+  "con-11": "Courriel *",
+  "con-12": "Sujet",
+  "con-13": "Message *",
+  "con-14": "Envoyer le message",
+  "con-15": "* Requis. Nous répondons dans un délai de 2 jours ouvrables.",
+  "con-16": "✓ Merci. Nous vous répondrons sous peu.",
+  "con-17": "Comment pouvons-nous vous aider?",
+  "con-18": "Parlez-nous de votre projet ou de votre demande...",
+  "con-19": "Prénom",
+  "con-20": "Nom",
+  "con-21": "Nom de l'entreprise",
+  "con-22": "votre@courriel.com",
+  "sys-01": "Témoins (cookies)",
+  "sys-02": "Nous utilisons des témoins pour améliorer votre expérience. Consultez notre <a href=\"#\">politique de confidentialité</a>.",
+  "sys-03": "Politique de confidentialité",
+  "sys-04": "Accepter",
+  "sys-05": "© 2025 G Mining Capital.<br>Tous droits réservés. Brossard (Québec), Canada.",
+  "abt-74": "G Services Miniers",
+  "tm-18": "G Services Miniers"
+ },
+ "es": {
+  "meta-02": "G Mining Capital (GMC) es una compañía minera enfocada en el cobre, con sede en Montreal, constituida como un joint venture entre Life of Mine Investments, Sumitomo Corporation y el equipo directivo de GMC.",
+  "meta-03": "Compañía minera enfocada en el cobre, con sede en Montreal.",
+  "nav-01": "Inicio",
+  "nav-02": "Nosotros",
+  "nav-03": "Equipo",
+  "nav-04": "Prensa",
+  "nav-05": "Contacto",
+  "home-01": "Inversión especializada en minería",
+  "home-02": "Potenciando el valor<br>de activos mineros<br>de <em>calidad</em>",
+  "home-03": "G Mining Capital identifica, evalúa y persigue oportunidades de inversión minera, combinando el capital de sus socios, experiencia operativa y gobernanza institucional para hacer avanzar los proyectos de manera responsable, desde el desarrollo hasta la producción.",
+  "home-05": "Fundada",
+  "home-06": "JV",
+  "home-08": "Montreal",
+  "home-09": "Quebec, Canadá",
+  "home-10": "Acerca de GMC",
+  "home-11": "G Mining Capital es una firma especializada en inversiones mineras, resultado de una alianza estratégica entre G Mining Group, perteneciente a la familia Gignac, y Sumitomo Corporation. La compañía combina una experiencia de clase mundial en el desarrollo de proyectos mineros con el respaldo de capital institucional internacional.",
+  "home-12": "Leer más →",
+  "home-13": "Nuestro equipo",
+  "home-14": "GMC cuenta con un equipo altamente experimentado de profesionales en finanzas, operaciones y aspectos técnicos del sector minero, con profundo conocimiento y experiencia directa en todas las etapas del ciclo de vida de un proyecto, desde el desarrollo hasta la puesta en producción.",
+  "home-16": "Manténgase al día sobre las últimas noticias, anuncios y novedades de G Mining Capital y de G Mining Group en su conjunto.",
+  "home-17": "Conozca más sobre<br>G Mining Capital",
+  "home-18": "Contáctenos",
+  "abt-01": "Quiénes somos",
+  "abt-02": "Donde convergen la <em>experiencia</em> y el <em>capital</em>",
+  "abt-03": "G Mining Capital es una firma de inversión minera especializada, nacida de una alianza estratégica que integra experiencia líder a nivel mundial en el desarrollo y construcción de proyectos mineros con el respaldo de capital institucional global. Su enfoque se fundamenta en la generación de valor sostenible y de largo plazo, mediante una gestión responsable y una ejecución de excelencia.",
+  "abt-04": "Qué hacemos",
+  "abt-05": "Identificar.<br><span class=\"mission-accent\">Evaluar.</span><br>Invertir.",
+  "abt-06": "GMC identifica y desarrolla oportunidades de inversión en proyectos mineros de alto potencial, combinando capital, experiencia técnica y excelencia operativa para generar valor sostenible en todo el ciclo de vida de sus proyectos.",
+  "abt-07": "Despliegue de capital",
+  "abt-08": "Participaciones minoritarias y de control en activos mineros de alto potencial en todo el ciclo de vida de sus proyectos.",
+  "abt-09": "Experiencia operativa",
+  "abt-10": "Alianza activa con los equipos directivos, combinando la experiencia práctica y el profundo conocimiento de los socios de GMC en el desarrollo, construcción y operación de proyectos mineros.",
+  "abt-11": "Gobernanza institucional",
+  "abt-12": "Disciplina de inversión rigurosa y reportes transparentes, alineados con las mejores prácticas internacionales.",
+  "abt-13": "Enfoque de inversión",
+  "abt-14": "Inversiones minoritarias",
+  "abt-15": "Participaciones minoritarias flexibles, estructuradas para acompañar a las compañías mineras desde el desarrollo hasta la producción, sin desplazar a los accionistas existentes.",
+  "abt-16": "Inversiones de control",
+  "abt-17": "Transacciones en posición de control donde la experiencia operativa y la gobernanza institucional de GMC pueden generar valor, desde el desarrollo hasta la producción.",
+  "abt-18": "Estructuración de transacciones",
+  "abt-19": "Estructuras de transacción a la medida, adaptadas a la etapa, la jurisdicción y las necesidades de capital de cada activo, desde el desarrollo inicial hasta minas en producción.",
+  "abt-21": "Alianza activa con los equipos directivos, que aporta la experiencia minera práctica de los socios de GMC para hacer avanzar los proyectos de forma responsable y eficiente.",
+  "abt-22": "Áreas de enfoque",
+  "abt-23": "Enfocados en el cobre.<br>Con alcance global.",
+  "abt-24": "El cobre es la principal materia prima en la que se enfoca GMC: un material crítico para la electrificación y la transición energética global. De forma selectiva evaluamos oro y otros metales base cuando las oportunidades se alinean con nuestra tesis de inversión y nuestros requisitos de retorno.",
+  "abt-25": "◆ Cobre",
+  "abt-26": "Oro",
+  "abt-27": "Metales base",
+  "abt-28": "Minerales críticos",
+  "abt-29": "América",
+  "abt-30": "África austral",
+  "abt-31": "Asia-Pacífico",
+  "abt-32": "Europa",
+  "abt-33": "Estructura del joint venture",
+  "abt-34": "Joint venture con Sumitomo Corporation · Fundado en 2025",
+  "abt-35": "45 %",
+  "abt-37": "Familia Gignac · LOMI",
+  "abt-38": "Grupo familiar de desarrollo minero. Columna técnica y operativa de GMC a través de G Mining Services.",
+  "abt-39": "Firma especializada en inversiones mineras",
+  "abt-40": "+ 10 % Equipo directivo",
+  "abt-43": "住友商事 · Tokio",
+  "abt-44": "Una de las principales empresas japonesas de comercio e inversión integrados, con presencia en más de 130 países.",
+  "abt-45": "El grupo detrás de GMC",
+  "abt-47": "Familia Gignac · Fundado en 2006",
+  "abt-48": "El G Mining Group es un grupo familiar de desarrollo de proyectos mineros operado por la familia Gignac desde su fundación, unido por una experiencia común: construir y operar minas de forma segura, dentro del presupuesto y en los plazos previstos.",
+  "abt-49": "<strong>G Mining Services («GMS»)</strong> — El núcleo técnico y humano del grupo. Fundada en 2006 por Louis Gignac, incorporado al Canadian Mining Hall of Fame en 2016. Consultora multidisciplinaria que abarca todo el ciclo de vida de los proyectos mineros, desde el greenfield hasta la operación. <a href=\"https://gmining.com/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--amber);text-decoration:underline;text-underline-offset:2px;\">gmining.com ↗</a>",
+  "abt-50": "<strong>G Mining Ventures</strong> — Productor de oro cotizado en bolsa y vehículo de desarrollo de proyectos. <a href=\"https://gmin.gold/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--amber);text-decoration:underline;text-underline-offset:2px;\">gmin.gold ↗</a>",
+  "abt-51": "<strong>Otras entidades</strong> — Incluido Vardev Development Group, con proyectos de oro y agregados.",
+  "abt-52": "El CEO de GMC, Claude Dufresne, ocupó cargos ejecutivos en GMS antes de cofundar G Mining Capital, lo que asegura una relación operativa estrecha entre GMC y el grupo en su conjunto.",
+  "abt-55": "Socio estratégico",
+  "abt-57": "住友商事 · Fundada en 1919",
+  "abt-59": "Países",
+  "abt-61": "Años de historia",
+  "abt-62": "El espíritu empresarial de Sumitomo",
+  "abt-63": "<span style=\"font-family:Georgia,serif;font-weight:700;\">«Enriquecer las vidas y el mundo»</span> — Nunca buscamos ganancias fáciles. La integridad y una sólida unidad son principios que valoramos y desde los cuales creamos valor para la sociedad.",
+  "abt-64": "Unida más allá de regiones, culturas y generaciones, Sumitomo cultiva oportunidades, conecta posibilidades y construye un mañana mejor con pasión, determinación y valores duraderos.",
+  "abt-65": "Sumitomo Corporation es uno de los principales <em>sōgō shōsha</em> de Japón: empresas de comercio e inversión integradas cuyo legado se enraíza en el espíritu empresarial de Sumitomo. Con oficinas y operaciones en más de 130 países, Sumitomo combina su patrimonio con sus excelentes capacidades de comercialización, manejo de la cadena de suministro y financiamiento en una amplia gama de industrias.",
+  "abt-66": "En minería, Sumitomo adopta un enfoque de largo plazo: adquiere participaciones minoritarias con el objetivo de construir alianzas duraderas con los principales operadores. La alianza con GMC refleja su compromiso de ampliar su presencia en el sector minero mediante un socio dedicado y orientado a las operaciones.",
+  "abt-67": "Red global",
+  "abt-68": "Más de 130 países, con centros de comercialización en Tokio, Singapur, Londres y Nueva York: una de las redes de negocios integradas más extensas del mundo.",
+  "abt-69": "Minería integrada",
+  "abt-70": "Propiedad de activos mineros físicos combinada con comercialización de materias primas, cadena de suministro y capacidad operativa en metales base y preciosos.",
+  "abt-71": "Alianzas de largo plazo",
+  "abt-72": "Con el mandato de tomar participaciones minoritarias y construir alianzas duraderas, reconocida a nivel mundial como socio de largo plazo preferido por operadores y desarrolladores mineros.",
+  "abt-73": "Socio técnico",
+  "abt-75": "Planificar mejor, construir en equipo · Constructor de minas bajo el modelo «self-perform»",
+  "abt-76": "La misión de GMS",
+  "abt-77": "«Construir y mantener relaciones de largo plazo,<br>creando valor para nuestros grupos de interés.»",
+  "abt-78": "Guiada por los valores de respeto, excelencia, familia, integridad y trabajo en equipo, GMS se integra al equipo del cliente para ejecutar directamente el desarrollo de los proyectos y construir minas ajustadas a su propósito, de forma segura, dentro del presupuesto y en los plazos previstos.",
+  "abt-79": "Capacidades esenciales",
+  "abt-80": "Capacidades de G Mining Services",
+  "abt-81": "Geología y recursos",
+  "abt-82": "Interpretación geológica, modelamiento de recursos, estimación de reservas, control de leyes y reconciliación.",
+  "abt-83": "Ingeniería de minas",
+  "abt-84": "Diseño a cielo abierto y subterráneo, selección de equipos, optimización de la producción y planificación de la vida de la mina.",
+  "abt-85": "Metalurgia y procesamiento",
+  "abt-86": "Estudios de diseño de procesamiento de minerales, supervisión de pruebas metalúrgicas, selección de equipos y optimización de procesos.",
+  "abt-87": "Ingeniería de detalle",
+  "abt-88": "Ingeniería civil, mecánica, eléctrica y de automatización, integrada con los requisitos de ejecución.",
+  "abt-89": "Gestión de la construcción",
+  "abt-90": "Planificación y ejecución, control de proyectos, aseguramiento y control de calidad (QA/QC), seguridad, puesta en marcha y apoyo al ramp-up.",
+  "abt-91": "Cadena de suministro y logística",
+  "abt-92": "Abastecimiento y compras a nivel global, seguimiento de pedidos, gestión de calidad y control de inventarios hasta el sitio.",
+  "abt-93": "Estudios económicos",
+  "abt-94": "Evaluación económica preliminar, estudio de prefactibilidad y estudio de factibilidad (PEA/PFS/FS), estimación de CAPEX y OPEX, estudios de expansión y modelamiento económico.",
+  "abt-95": "Auditorías y debida diligencia",
+  "abt-96": "Debida diligencia de adquisición y financiamiento, revisiones por pares y revisiones operativas.",
+  "abt-97": "La diferencia de la autoejecución",
+  "abt-98": "Qué distingue a GMS",
+  "abt-99": "GMS – autoejecución",
+  "abt-100": "EPCM tradicional",
+  "abt-101": "Ingeniería",
+  "abt-102": "Coordinada y ejecutada internamente, integrada con la ejecución.",
+  "abt-103": "A menudo dividida entre el EPCM y terceros.",
+  "abt-104": "Abastecimiento",
+  "abt-105": "Abastecimiento global directo;<br>logística gestionada de extremo a extremo.",
+  "abt-106": "La participación de múltiples contratistas puede incrementar los costos debido a la acumulación de márgenes adicionales.",
+  "abt-107": "Construcción",
+  "abt-108": "Contratación directa de la mano de obra;<br>estructura de supervisión reducida.",
+  "abt-109": "Los contratistas ejecutan alcances separados, cada uno con sus propios gastos generales.",
+  "abt-110": "Alineación con el propietario",
+  "abt-111": "El propietario permanece al centro;<br>decisiones más rápidas y plena responsabilidad.",
+  "abt-112": "El propietario gestiona al EPCM y además a varios contratistas.",
+  "abt-113": "Historial",
+  "abt-114": "100 % a tiempo · 100 % dentro del presupuesto<br><span style=\"font-size:0.85rem;font-weight:400;opacity:0.85;\">66 % de los proyectos entregados <em>por debajo</em> del presupuesto — desde 2008.</span>",
+  "abt-115": "Promedio de la industria: los sobrecostos significativos y los retrasos son la norma.",
+  "tm-01": "Nuestra gente",
+  "tm-02": "El equipo",
+  "tm-03": "Profesionales con amplia experiencia en inversión minera, financiamiento de proyectos y mercados de capitales del sector de recursos.",
+  "tm-04": "Socio y Director Ejecutivo",
+  "tm-05": "35 años de experiencia en la industria minera. Ocupó cargos ejecutivos en G Mining Services, IAMGOLD y Cambior. Fundador de Camet Metallurgy. Titulado en Ingeniería de Minas por la Universidad Laval.",
+  "tm-06": "Gerente de Inversiones",
+  "tm-07": "15 años de experiencia en minería e inversión. Cargos operativos en Glencore y ArcelorMittal, así como cargos de inversión en Londres y Arabia Saudita, incluido La Mancha. Titulado por la Camborne School of Mines y el Imperial College London.",
+  "tm-08": "Jefe de Geología",
+  "tm-09": "20 años de experiencia en la industria minera. Ocupó cargos senior operativos y de consultoría en geología de exploración y de recursos, incluidos Alkem y G Mining Services.",
+  "tm-11": "18 años de experiencia en el sector minero y en inversión en Sumitomo Corporation, incluidas las operaciones de San Cristóbal y Sierra Gorda, además de desarrollo de negocios en metales base.",
+  "tm-13": "Profesional de inversión minera en Sumitomo Corporation, con experiencia en la supervisión de proyectos de cobre, seguimiento del desempeño, gobernanza técnica y revisiones de proyectos en sitio.",
+  "tm-15": "Gobernanza",
+  "tm-16": "Directorio",
+  "med-01": "Noticias y prensa",
+  "med-03": "Comunicados de prensa y anuncios de G Mining Capital.",
+  "med-04": "Comunicado de prensa",
+  "med-05": "2 de junio de 2026",
+  "med-06": "Tintina Mines anuncia una colocación privada de C$91 millones y una alianza estratégica con la familia Gignac y Sumitomo Corporation para el desarrollo del proyecto de cobre-oro Domeyko Sulfuros en Chile",
+  "med-07": "Leer el comunicado completo ↗",
+  "med-08": "Manténgase informado: suscríbase para recibir nuestras novedades directamente.",
+  "med-10": "Suscribirse",
+  "med-11": "✓ Gracias. Recibirá nuestras novedades por correo electrónico.",
+  "con-01": "Póngase en contacto",
+  "con-03": "Atendemos consultas de compañías mineras que buscan soluciones de capital, así como de inversionistas.",
+  "con-04": "Oficina",
+  "con-05": "2000 Rue de l’Éclipse, piso 5<br>Brossard, QC J4Z 0S2<br>Canadá",
+  "con-06": "Contacto",
+  "con-08": "Nombre *",
+  "con-09": "Apellido *",
+  "con-10": "Empresa",
+  "con-11": "Correo electrónico *",
+  "con-12": "Asunto",
+  "con-13": "Mensaje *",
+  "con-14": "Enviar mensaje",
+  "con-15": "* Obligatorio. Respondemos en un plazo de 2 días hábiles.",
+  "con-16": "✓ Gracias. Nos pondremos en contacto en breve.",
+  "con-17": "¿Cómo podemos ayudarle?",
+  "con-18": "Cuéntenos sobre su proyecto o consulta...",
+  "con-19": "Nombre",
+  "con-20": "Apellido",
+  "con-21": "Nombre de la empresa",
+  "con-22": "su@correo.com",
+  "sys-01": "Cookies",
+  "sys-02": "Utilizamos cookies para mejorar su experiencia. Consulte nuestra <a href=\"#\">Política de privacidad</a>.",
+  "sys-03": "Política de privacidad",
+  "sys-04": "Aceptar",
+  "sys-05": "© 2025 G Mining Capital.<br>Todos los derechos reservados. Brossard, Quebec, Canadá.",
+  "abt-74": "G Mining Services",
+  "tm-18": "G Mining Services"
+ }
+};
+const LANGS = ['en','fr','es'];
+const ORIG = new WeakMap();
 
-</body>
+function snapshot(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    if(!ORIG.has(el)) ORIG.set(el, el.hasAttribute('data-i18n-html') ? el.innerHTML : el.textContent);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    if(!ORIG.has(el)) ORIG.set(el, el.getAttribute('placeholder'));
+  });
+  document.querySelectorAll('[data-i18n-content]').forEach(el=>{
+    if(!ORIG.has(el)) ORIG.set(el, el.getAttribute('content'));
+  });
+}
+
+function applyLang(lang){
+  const d = I18N[lang] || {};
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    const v = (lang === 'en') ? ORIG.get(el) : (d[k] !== undefined ? d[k] : ORIG.get(el));
+    if(v === undefined) return;
+    if(el.hasAttribute('data-i18n-html')) el.innerHTML = v; else el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-ph');
+    const v = (lang === 'en') ? ORIG.get(el) : (d[k] !== undefined ? d[k] : ORIG.get(el));
+    if(v !== undefined) el.setAttribute('placeholder', v);
+  });
+  document.querySelectorAll('[data-i18n-content]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-content');
+    const v = (lang === 'en') ? ORIG.get(el) : (d[k] !== undefined ? d[k] : ORIG.get(el));
+    if(v !== undefined) el.setAttribute('content', v);
+  });
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+}
+
+function setLang(lang){
+  if(LANGS.indexOf(lang) === -1) lang = 'en';
+  applyLang(lang);
+  try { localStorage.setItem('gmc-lang', lang); } catch(e){}
+  try {
+    const u = new URL(window.location.href);
+    if(lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+    history.replaceState(null, '', u);
+  } catch(e){}
+}
+
+function initLang(){
+  snapshot();
+  let lang = null;
+  try { lang = new URLSearchParams(window.location.search).get('lang'); } catch(e){}
+  if(LANGS.indexOf(lang) === -1){ try { lang = localStorage.getItem('gmc-lang'); } catch(e){} }
+  if(LANGS.indexOf(lang) === -1){
+    const nav = (navigator.language || 'en').slice(0,2).toLowerCase();
+    lang = LANGS.indexOf(nav) !== -1 ? nav : 'en';
+  }
+  applyLang(lang);
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLang);
+else initLang();
+</script></body>
 </html>
