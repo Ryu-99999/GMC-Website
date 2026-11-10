@@ -664,7 +664,7 @@ footer .logo img { height: 44px; filter: brightness(10); }
   display: grid;
   grid-template-columns: 170px 1fr;
   gap: 3rem;
-  padding: 2.25rem 0;
+  padding: 1.5rem 0;
   border-bottom: 1px solid var(--border);
 }
 .press-item:first-child { border-top: 1px solid var(--border); }
@@ -682,6 +682,12 @@ footer .logo img { height: 44px; filter: brightness(10); }
   width: fit-content;
 }
 .press-date { font-size: 0.85rem; color: var(--muted); font-weight: 300; }
+.press-actions { display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:0.4rem; }
+.press-btn { display:inline-block; padding:0.6rem 1.1rem; font-size:0.72rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; border-radius:2px; border:1px solid var(--green); color:var(--green); transition:all 0.2s; line-height:1.4; }
+.press-btn.primary { background:var(--green); color:var(--beige-lt); }
+.press-btn:hover { background:var(--amber); border-color:var(--amber); color:#fff; }
+.press-logo-link { display:block; width:fit-content; }
+.press-logo { display:block; width:104px; height:auto; margin:0.6rem 0 0.35rem; opacity:0.95; }
 .press-title {
   font-family: 'Outfit', sans-serif;
   font-size: 1.4rem;
@@ -2584,6 +2590,7 @@ html[lang="es"] .nav-links a{font-size:0.80rem;letter-spacing:0.08em;padding:0.4
 </div>
 </div>
 <p class="member-bio" data-i18n="tm-07">15 years mining &amp; investment experience. Operating roles with Glencore &amp; ArcelorMittal, as well as investment roles in London &amp; Saudi Arabia including with La Mancha. Graduate of Camborne School of Mines and Imperial College London.</p>
+<a href="https://www.linkedin.com/in/andywhitfield/" onmouseout="this.style.color='var(--green)'" onmouseover="this.style.color='var(--amber)'" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:1rem;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);text-decoration:none;transition:color 0.2s;" target="_blank"><svg fill="currentColor" height="13" viewbox="0 0 24 24" width="13" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg> LinkedIn</a>
 </div>
 <div class="member">
 <div class="member-top">
@@ -2664,11 +2671,57 @@ html[lang="es"] .nav-links a{font-size:0.80rem;letter-spacing:0.08em;padding:0.4
 <div class="press-item">
 <div class="press-meta">
 <span class="press-tag" data-i18n="med-04">Press Release</span>
+<a class="press-logo-link" href="https://tintinamines.com/" rel="noopener" target="_blank" aria-label="Tintina Mines Limited website"><img alt="Tintina Mines Limited" class="press-logo" src="TTS_Logo.png"/></a>
+<span class="press-date" data-i18n="med-12">August 25, 2026</span>
+</div>
+<div class="press-body">
+<div class="press-title" data-i18n="med-13">Tintina Mines Completes Strategic Partnership Transaction, Consolidating 100% Ownership of the Dos Amigos (formerly Domeyko Sulfuros) Copper-Gold Project in Chile</div>
+<div class="press-actions">
+<a class="press-btn primary" data-i18n="med-18" href="https://tintinamines.com/wp-content/uploads/2026/08/TTS-Press-Release-2026.08.25-Tintina-Mines-Completes-Strategic-Partnership-Transaction.pdf" rel="noopener" target="_blank">Download PDF</a>
+<a class="press-btn" data-i18n="med-19" href="https://tintinamines.com/tintina-mines-completes-strategic-partnership-transaction-consolidating-100-ownership-of-the-dos-amigos-formerly-domeyko-sulfuros-copper-gold-project-in-chile/" rel="noopener" target="_blank">View on Tintina website</a>
+</div>
+</div>
+</div>
+<div class="press-item">
+<div class="press-meta">
+<span class="press-tag" data-i18n="med-04">Press Release</span>
+<a class="press-logo-link" href="https://tintinamines.com/" rel="noopener" target="_blank" aria-label="Tintina Mines Limited website"><img alt="Tintina Mines Limited" class="press-logo" src="TTS_Logo.png"/></a>
+<span class="press-date" data-i18n="med-14">July 10, 2026</span>
+</div>
+<div class="press-body">
+<div class="press-title" data-i18n="med-15">Tintina Mines Closes C$91 Million Subscription Receipt Financing to Advance Domeyko Sulfuros Transaction with Strategic Investment from the Gignac Family, Sumitomo Corporation and Franco-Nevada</div>
+<div class="press-actions">
+<a class="press-btn primary" data-i18n="med-18" href="https://tintinamines.com/wp-content/uploads/2026/07/20260710_TTS_News-Release_Tintina-Mines-Closes-C91-Million-Subscrip-Receipt-Financing-to-Advance-Domeyko.pdf" rel="noopener" target="_blank">Download PDF</a>
+<a class="press-btn" data-i18n="med-19" href="https://tintinamines.com/tintina-mines-closes-c91-million-subscription-receipt-financing-to-advance-domeyko-sulfuros-transaction-with-strategic-investment-from-the-gignac-family-sumitomo-corporation-and-franco-nevada/" rel="noopener" target="_blank">View on Tintina website</a>
+</div>
+</div>
+</div>
+<div class="press-item">
+<div class="press-meta">
+<span class="press-tag" data-i18n="med-04">Press Release</span>
+<a class="press-logo-link" href="https://tintinamines.com/" rel="noopener" target="_blank" aria-label="Tintina Mines Limited website"><img alt="Tintina Mines Limited" class="press-logo" src="TTS_Logo.png"/></a>
+<span class="press-date" data-i18n="med-16">July 2, 2026</span>
+</div>
+<div class="press-body">
+<div class="press-title" data-i18n="med-17">Update to Tintina Mines Previous Announcement on June 2, 2026 of a C$91 Million Private Placement and Strategic Partnership with the Gignac Family and Sumitomo Corporation for the Development of the Domeyko Sulfuros Copper-Gold Project in Chile</div>
+<div class="press-actions">
+<a class="press-btn primary" data-i18n="med-18" href="https://tintinamines.com/wp-content/uploads/2026/07/20260702_TTS_News-Release_Update-Tintina-Previous-Announ-June-2-2026-of-a-C91-Million.pdf" rel="noopener" target="_blank">Download PDF</a>
+<a class="press-btn" data-i18n="med-19" href="https://tintinamines.com/update-to-tintina-mines-previous-announcement-on-june-2-2026-of-a-c91-million-private-placement-and-strategic-partnership-with-the-gignac-family-and-sumitomo-corporation-for-the-development-of-the-d/" rel="noopener" target="_blank">View on Tintina website</a>
+</div>
+</div>
+</div>
+<div class="press-item">
+<div class="press-meta">
+<span class="press-tag" data-i18n="med-04">Press Release</span>
+<a class="press-logo-link" href="https://tintinamines.com/" rel="noopener" target="_blank" aria-label="Tintina Mines Limited website"><img alt="Tintina Mines Limited" class="press-logo" src="TTS_Logo.png"/></a>
 <span class="press-date" data-i18n="med-05">June 2, 2026</span>
 </div>
 <div class="press-body">
 <div class="press-title" data-i18n="med-06">Tintina Mines Announces C$91 Million Private Placement and Strategic Partnership with the Gignac Family and Sumitomo Corporation for the Development of the Domeyko Sulfuros Copper-Gold Project in Chile</div>
-<a class="press-link" data-i18n="med-07" href="https://tintinamines.com/wp-content/uploads/2026/06/20260602_TTS_Announces-C91M-Private-Placement-and-Partnership_Gignac-and-Sumitomo-Corp-1.pdf" rel="noopener" target="_blank">Read full release ↗</a>
+<div class="press-actions">
+<a class="press-btn primary" data-i18n="med-18" href="https://tintinamines.com/wp-content/uploads/2026/06/20260602_TTS_Announces-C91M-Private-Placement-and-Partnership_Gignac-and-Sumitomo-Corp-1.pdf" rel="noopener" target="_blank">Download PDF</a>
+<a class="press-btn" data-i18n="med-19" href="https://tintinamines.com/tintina-mines-announces-c91-million-private-placement-and-strategic-partnership-with-the-gignac-family-and-sumitomo-corporation-for-the-development-of-the-domeyko-sulfuros-copper-gold-project-in-chil/" rel="noopener" target="_blank">View on Tintina website</a>
+</div>
 </div>
 </div>
 <div class="subscribe-wrap" style="margin-top:2rem;">
@@ -3094,6 +3147,14 @@ const I18N = {
   "med-08": "Restez informé — abonnez-vous pour recevoir nos mises à jour directement.",
   "med-10": "S’abonner",
   "med-11": "✓ Merci. Vous recevrez nos mises à jour par courriel.",
+  "med-12": "25 août 2026",
+  "med-13": "Tintina Mines finalise la transaction de partenariat stratégique et consolide 100 % de la propriété du projet cuivre-or Dos Amigos (anciennement Domeyko Sulfuros), au Chili",
+  "med-14": "10 juillet 2026",
+  "med-15": "Tintina Mines clôture le financement de 91 M$ CA par reçus de souscription visant à faire avancer la transaction Domeyko Sulfuros, avec l’investissement stratégique de la famille Gignac, de Sumitomo Corporation et de Franco-Nevada",
+  "med-16": "2 juillet 2026",
+  "med-17": "Mise à jour de l’annonce du 2 juin 2026 de Tintina Mines concernant un placement privé de 91 M$ CA et un partenariat stratégique avec la famille Gignac et Sumitomo Corporation pour le développement du projet cuivre-or Domeyko Sulfuros, au Chili",
+  "med-18": "Télécharger le PDF",
+  "med-19": "Voir sur le site de Tintina",
   "con-01": "Communiquez avec nous",
   "con-03": "Nous accueillons les demandes des sociétés minières à la recherche de solutions de capital, ainsi que celles des investisseurs.",
   "con-04": "Bureau",
@@ -3271,6 +3332,14 @@ const I18N = {
   "med-08": "Manténgase informado: suscríbase para recibir nuestras novedades directamente.",
   "med-10": "Suscribirse",
   "med-11": "✓ Gracias. Recibirá nuestras novedades por correo electrónico.",
+  "med-12": "25 de agosto de 2026",
+  "med-13": "Tintina Mines completa la transacción de alianza estratégica y consolida el 100 % de la propiedad del proyecto de cobre-oro Dos Amigos (anteriormente Domeyko Sulfuros) en Chile",
+  "med-14": "10 de julio de 2026",
+  "med-15": "Tintina Mines cierra el financiamiento de C$91 millones mediante recibos de suscripción para impulsar la transacción de Domeyko Sulfuros, con la inversión estratégica de la familia Gignac, Sumitomo Corporation y Franco-Nevada",
+  "med-16": "2 de julio de 2026",
+  "med-17": "Actualización del anuncio del 2 de junio de 2026 de Tintina Mines sobre una colocación privada de C$91 millones y una alianza estratégica con la familia Gignac y Sumitomo Corporation para el desarrollo del proyecto de cobre-oro Domeyko Sulfuros en Chile",
+  "med-18": "Descargar PDF",
+  "med-19": "Ver en el sitio de Tintina",
   "con-01": "Póngase en contacto",
   "con-03": "Atendemos consultas de compañías mineras que buscan soluciones de capital, así como de inversionistas.",
   "con-04": "Oficina",
