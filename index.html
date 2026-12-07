@@ -1905,10 +1905,28 @@ footer {
 }
 
 
-.mine-bg-home {
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center 30%;
+/* Home hero: photo lives on its own layer so it can zoom in and out
+   without ever exposing a tile edge (always covers the box) */
+.mine-bg-wrap.mine-bg-home {
+  background-image: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mine-bg-wrap > .home-bg-zoom {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("img_8b614d88.jpg") center 30% / cover no-repeat;
+  transform-origin: center center;
+  will-change: transform;
+  animation: homezoom 14s ease-in-out infinite alternate;
+}
+@keyframes homezoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mine-bg-wrap > .home-bg-zoom { animation: none; }
 }
 
 
@@ -2201,6 +2219,7 @@ html[lang="es"] .nav-links a{font-size:0.80rem;letter-spacing:0.08em;padding:0.4
 <section class="page active" id="overview">
 <!-- HERO + CARDS on mine photo -->
 <div class="mine-bg-wrap mine-bg-home">
+<div aria-hidden="true" class="home-bg-zoom"></div>
 <div class="hero">
 <div>
 <span class="eyebrow" data-i18n="home-01">Specialist Mining Investment</span>
